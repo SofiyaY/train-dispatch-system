@@ -6,4 +6,5 @@ package edu.ntnu.stud;
 public class TrainDispatchApp {
   // TODO: Fill in the main method and any other methods you need.
     //test 123
+    //test2
 }
