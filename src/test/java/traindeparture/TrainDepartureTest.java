@@ -25,18 +25,35 @@ class TrainDepartureTest {
   }
 
   @Test
-  void testGetTracks() {
+  void getTracks() {
     assertEquals("Platform 1", trainDepartureTest.getTracks());
 
   }
 
   @Test
-  void testGetDestination() {
+  void getDestination() {
     assertEquals("Madrid", trainDepartureTest.getDestination());
   }
 
   @Test
-  void testGetDepartureTime() {
+  void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
+  }
+  @Test
+  void  NegativeGetTrainNumber() {
+    assertNotEquals("1234", trainDepartureTest.getTrainNumber());
+  }
+  @Test
+  void NegativeGetTracks() {
+    assertNotEquals("Platform 2", trainDepartureTest.getTracks());
+  }
+  @Test
+  void NegativeGetDestination() {
+    assertNotEquals("Paris", trainDepartureTest.getDestination());
+  }
+
+  @Test
+  void NegativeGetDepartureTime() {
+    assertNotEquals(LocalTime.of(13, 0), trainDepartureTest.getDepartureTime());
   }
 }
