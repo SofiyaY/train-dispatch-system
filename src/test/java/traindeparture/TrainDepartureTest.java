@@ -25,18 +25,18 @@ class TrainDepartureTest {
   }
 
   @Test
-  void testGetTracks() {
+  void getTracks() {
     assertEquals("Platform 1", trainDepartureTest.getTracks());
 
   }
 
   @Test
-  void testGetDestination() {
+  void getDestination() {
     assertEquals("Madrid", trainDepartureTest.getDestination());
   }
 
   @Test
-  void testGetDepartureTime() {
+  void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
 }
