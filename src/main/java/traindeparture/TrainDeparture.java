@@ -8,37 +8,40 @@ import java.time.LocalTime;
  */
 public class TrainDeparture {
 
-  private final String trainNumber;
-  private final String tracks;
-  private final String destination;
-  private final LocalTime departureTime;
+  private int trainNumber;
+  private String tracks;
+  private String destination;
+  private LocalTime departureTime;
 
   // constructor
 
   /**
    * This is the constructor for the TrainDeparture class. It takes a specified train number,
-   * tracks, destination, and departure time. The train number, tracks, and destination cannot be
-   * changed after the train departure has been created.
+   * tracks, destination, and departure time.
    *
    * @param trainNumber   The train number is represented by a String
    * @param tracks        The tracks are represented by a String
    * @param destination   The destination is represented by a String
    * @param departureTime The departure time is represented by LocalTime
    */
-  public TrainDeparture(String trainNumber, String tracks, String destination,
+  public TrainDeparture(int trainNumber, String tracks, String destination,
       LocalTime departureTime) {
-    this.trainNumber = trainNumber;
-    this.tracks = tracks;
-    this.destination = destination;
-    this.departureTime = departureTime;
+    this.setTrainNumber(trainNumber);
+    this.setTracks(tracks);
+    this.setDestination(destination);
+    this.setDepartureTime(departureTime);
   }
+
+  /**
+   * Getters
+   */
 
   /**
    * Get the train number.
    *
    * @return The train number as a String.
    */
-  public String getTrainNumber() {
+  public int getTrainNumber() {
     return trainNumber;
   }
 
@@ -68,6 +71,49 @@ public class TrainDeparture {
   public LocalTime getDepartureTime() {
     return departureTime;
   }
+
+  /**
+   * Setters.
+   */
+
+  /**
+   * Set the train number.
+   *
+   * @param trainNumber The train number as a String.
+   */
+
+  public void setTrainNumber(int trainNumber) {
+    this.trainNumber = trainNumber;
+  }
+
+  /**
+   * Set the tracks.
+   *
+   * @param tracks The tracks as a String.
+   */
+  public void setTracks(String tracks) {
+    this.tracks = tracks;
+  }
+
+  /**
+   * Set the destination.
+   *
+   * @param destination The destination as a String.
+   */
+
+  public void setDestination(String destination) {
+    this.destination = destination;
+  }
+
+  /**
+   * Set the departure time.
+   *
+   * @param departureTime The departure time as a LocalTime.
+   */
+  public void setDepartureTime(LocalTime departureTime) {
+    this.departureTime = departureTime;
+  }
+
 
 
 
