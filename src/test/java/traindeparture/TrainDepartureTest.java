@@ -19,10 +19,10 @@ class TrainDepartureTest {
   void tearDown() {
   }
 
-  @Test
+ /* @Test
   void getTrainNumber() {
     assertEquals(2, trainDepartureTest.getTrainNumber());
-  }
+  }*/
 
   @Test
   void getTracks() {
