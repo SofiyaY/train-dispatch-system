@@ -5,7 +5,7 @@ public class TrainDepartureApp {
     TrainDepartureUI trainDepartureUI = new TrainDepartureUI();
 
     trainDepartureUI.start();
-    trainDepartureUI.init();
+
 
   }
 
