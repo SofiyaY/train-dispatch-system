@@ -8,10 +8,12 @@ public class TrainDepartureUI {
     TrainDeparture departure1 = new TrainDeparture(1, "A", "Trondheim", LocalTime.of(12, 0));
     TrainDeparture departure2 = new TrainDeparture(2, "B", "Oslo", LocalTime.of(12, 5));
     TrainDeparture departure3 = new TrainDeparture(3, "C", "Bergen", LocalTime.of(12, 10));
+    TrainDeparture departure4 = new TrainDeparture(4, "D", "Stavanger", LocalTime.of(12, 15));
 
     init(departure1);
     init(departure2);
     init(departure3);
+    init(departure4);
 
 
 
