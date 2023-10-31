@@ -19,11 +19,6 @@ class TrainDepartureTest {
   void tearDown() {
   }
 
- /* @Test
-  void getTrainNumber() {
-    assertEquals(2, trainDepartureTest.getTrainNumber());
-  }*/
-
   @Test
   void getTracks() {
     assertEquals("Platform 1", trainDepartureTest.getTracks());
@@ -39,10 +34,6 @@ class TrainDepartureTest {
   void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
-  /*@Test
-  void  NegativeGetTrainNumber() {
-    assertNotEquals("1234", trainDepartureTest.getTrainNumber());
-  }*/
   @Test
   void NegativeGetTracks() {
     assertNotEquals("Platform 2", trainDepartureTest.getTracks());
@@ -62,11 +53,6 @@ class TrainDepartureTest {
     trainDepartureTest.setTrainNumber(2);
     assertEquals(2, trainDepartureTest.getTrainNumber());
   }
-  /*@Test
-  void NegativeSetTrainNumber() {
-    trainDepartureTest.setTrainNumber(2);
-    assertNotEquals(3, trainDepartureTest.getTrainNumber());
-  }*/
   @Test
   void setTracks() {
     trainDepartureTest.setTracks("Platform 2");
