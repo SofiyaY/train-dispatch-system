@@ -1,7 +1,7 @@
 package traindeparture;
 
 import java.time.LocalTime;
-import java.util.ArrayList;
+
 
 /**
  * This class represents train departures and provides methods to manage train schedules. The train
@@ -10,8 +10,6 @@ import java.util.ArrayList;
 public class TrainDeparture {
 
   private int trainNumber;
-  private static ArrayList<Integer> existingTrainNumber = new ArrayList<>();
-  private boolean isValid = true;
   private String tracks;
   private String destination;
   private LocalTime departureTime;
@@ -86,18 +84,13 @@ public class TrainDeparture {
    */
 
   public void setTrainNumber(int trainNumber) {
-    if(trainNumber > 0 && !existingTrainNumber.contains(trainNumber))
+    if(trainNumber > 0)
     {
       this.trainNumber = trainNumber;
-      existingTrainNumber.add(trainNumber);
     }
     else {
-      isValid = false;
       this.trainNumber = 0;
     }
-  }
-  public boolean getIsValid() {
-    return isValid;
   }
 
   /**
