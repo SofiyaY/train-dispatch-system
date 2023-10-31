@@ -10,6 +10,8 @@ import java.time.LocalTime;
 public class TrainDeparture {
 
   private int trainNumber;
+
+  private boolean isVaild;
   private String tracks;
   private String destination;
   private LocalTime departureTime;
