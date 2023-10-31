@@ -93,7 +93,6 @@ public class TrainDeparture {
     }
     else {
       isValid = false;
-      this.trainNumber = 0;
     }
   }
   public boolean getIsValid() {

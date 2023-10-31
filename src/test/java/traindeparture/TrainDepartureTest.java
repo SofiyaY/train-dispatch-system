@@ -19,6 +19,11 @@ class TrainDepartureTest {
   void tearDown() {
   }
 
+ @Test
+  void getTrainNumber() {
+    assertEquals(2, trainDepartureTest.getTrainNumber());
+  }
+
   @Test
   void getTracks() {
     assertEquals("Platform 1", trainDepartureTest.getTracks());
@@ -34,6 +39,10 @@ class TrainDepartureTest {
   void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
+  /*@Test
+  void  NegativeGetTrainNumber() {
+    assertNotEquals("1234", trainDepartureTest.getTrainNumber());
+  }*/
   @Test
   void NegativeGetTracks() {
     assertNotEquals("Platform 2", trainDepartureTest.getTracks());
@@ -52,6 +61,25 @@ class TrainDepartureTest {
   void setTrainNumber() {
     trainDepartureTest.setTrainNumber(2);
     assertEquals(2, trainDepartureTest.getTrainNumber());
+  }
+  @Test
+  void NegativeSetTrainNumber() {
+    trainDepartureTest.setTrainNumber(2);
+    assertNotEquals(3, trainDepartureTest.getTrainNumber());
+  }
+
+  @Test
+  void setTrainNumber_ValidNumber() {
+    TrainDeparture trainDepartureTest = new TrainDeparture(2, "Platform 1", "Madrid", LocalTime.of(12, 0));
+    trainDepartureTest.setTrainNumber(3);
+    assertEquals(3, trainDepartureTest.getTrainNumber());
+  }
+
+  @Test
+  void setTrainNumber_InvalidNumber() {
+    TrainDeparture trainDepartureTest = new TrainDeparture(2, "Platform 1", "Madrid", LocalTime.of(12, 0));
+    trainDepartureTest.setTrainNumber(2); // Existing train number
+    assertFalse(trainDepartureTest.getIsValid());
   }
   @Test
   void setTracks() {
