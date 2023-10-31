@@ -39,8 +39,8 @@ class TrainDepartureTest {
   void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
-  @Test
-  /*void  NegativeGetTrainNumber() {
+  /*@Test
+  void  NegativeGetTrainNumber() {
     assertNotEquals("1234", trainDepartureTest.getTrainNumber());
   }*/
   @Test
