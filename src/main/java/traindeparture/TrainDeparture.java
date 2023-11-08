@@ -12,7 +12,7 @@ public class TrainDeparture {
   private int trainNumber;
 
   private boolean isVaild;
-  //test for comitting
+
   private String tracks;
   private String destination;
   private LocalTime departureTime;
@@ -90,9 +90,11 @@ public class TrainDeparture {
     if(trainNumber > 0)
     {
       this.trainNumber = trainNumber;
+      isVaild = true;
     }
     else {
       this.trainNumber = 0;
+      isVaild = false;
     }
   }
 
