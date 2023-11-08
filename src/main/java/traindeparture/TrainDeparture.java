@@ -11,11 +11,12 @@ public class TrainDeparture {
 
   private int trainNumber;
 
-  private boolean isVaild;
-
   private String tracks;
   private String destination;
   private LocalTime departureTime;
+  private LocalTime delay;
+  private boolean isVaild = true;
+
 
   // constructor
 
@@ -29,11 +30,12 @@ public class TrainDeparture {
    * @param departureTime The departure time is represented by LocalTime
    */
   public TrainDeparture(int trainNumber, String tracks, String destination,
-      LocalTime departureTime) {
-    this.setTrainNumber(trainNumber);
-    this.setTracks(tracks);
-    this.setDestination(destination);
-    this.setDepartureTime(departureTime);
+      LocalTime departureTime, LocalTime delay) {
+    setTrainNumber(trainNumber);
+    setTracks(tracks);
+    setDestination(destination);
+    setDepartureTime(departureTime);
+    setDelay(delay);
   }
 
   /**
@@ -77,6 +79,14 @@ public class TrainDeparture {
   }
 
   /**
+   * Get the delay time.
+   * @return The delay time as a LocalTime.
+   */
+  public LocalTime getDelay() {
+    return delay;
+  }
+
+  /**
    * Setters.
    */
 
@@ -87,13 +97,9 @@ public class TrainDeparture {
    */
 
   public void setTrainNumber(int trainNumber) {
-    if(trainNumber > 0)
-    {
+    if (trainNumber > 0) {
       this.trainNumber = trainNumber;
-      isVaild = true;
-    }
-    else {
-      this.trainNumber = 0;
+    } else {
       isVaild = false;
     }
   }
@@ -104,7 +110,11 @@ public class TrainDeparture {
    * @param tracks The tracks as a String.
    */
   public void setTracks(String tracks) {
-    this.tracks = tracks;
+    if (tracks != null) {
+      this.tracks = tracks;
+    } else {
+      isVaild = false;
+    }
   }
 
   /**
@@ -114,16 +124,28 @@ public class TrainDeparture {
    */
 
   public void setDestination(String destination) {
-    this.destination = destination;
+    if (destination != null) {
+      this.destination = destination;
+    } else {
+      isVaild = false;
+    }
   }
-
   /**
    * Set the departure time.
    *
    * @param departureTime The departure time as a LocalTime.
    */
   public void setDepartureTime(LocalTime departureTime) {
-    this.departureTime = departureTime;
+   this.departureTime = departureTime;
+    }
+
+  /**
+   * Set the delay time.
+   * @param delay The delay time as a LocalTime.
+   */
+
+  public void setDelay(LocalTime delay) {
+    this.delay = delay;
   }
 
 

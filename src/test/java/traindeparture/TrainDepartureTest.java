@@ -12,7 +12,9 @@ class TrainDepartureTest {
 
   @BeforeEach
   void setUp() {
-    trainDepartureTest = new TrainDeparture(2, "Platform 1", "Madrid", LocalTime.of(12, 0));
+    LocalTime departureTime = LocalTime.of(12, 0);
+    LocalTime delay = LocalTime.of(0, 15);
+    trainDepartureTest = new TrainDeparture(2, "Platform 1", "Madrid", departureTime, delay);
   }
 
   @AfterEach
@@ -39,10 +41,6 @@ class TrainDepartureTest {
   void getDepartureTime() {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
-  /*@Test
-  void  NegativeGetTrainNumber() {
-    assertNotEquals("1234", trainDepartureTest.getTrainNumber());
-  }*/
   @Test
   void NegativeGetTracks() {
     assertNotEquals("Platform 2", trainDepartureTest.getTracks());
@@ -97,4 +95,24 @@ class TrainDepartureTest {
     trainDepartureTest.setDepartureTime(LocalTime.of(13, 0));
     assertNotEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
+  // Test for setDelay
+  @Test
+  void setDelay() {
+    LocalTime newDelay = LocalTime.of(0, 30); // Set a new delay of 30 minutes
+    trainDepartureTest.setDelay(newDelay);
+    assertEquals(newDelay, trainDepartureTest.getDelay());
+  }
+
+  @Test
+  void NegativeSetDelay() {
+    LocalTime originalDelay = LocalTime.of(0, 15); // Original delay is 15 minutes
+    trainDepartureTest.setDelay(originalDelay);
+
+    // Verify that the new delay is not equal to the original delay
+    LocalTime newDelay = LocalTime.of(0, 30); // Set a new delay of 30 minutes
+    trainDepartureTest.setDelay(newDelay);
+    assertNotEquals(originalDelay, trainDepartureTest.getDelay());
+  }
+
+
 }
