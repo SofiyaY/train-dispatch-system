@@ -14,7 +14,7 @@ class TrainDepartureTest {
   void setUp() {
     LocalTime departureTime = LocalTime.of(12, 0);
     LocalTime delay = LocalTime.of(0, 15);
-    trainDepartureTest = new TrainDeparture(2, "Platform 1", "Madrid", departureTime, delay);
+    trainDepartureTest = new TrainDeparture(2, "3", "Madrid","Platform 1", departureTime, delay);
   }
 
   @AfterEach
@@ -27,8 +27,13 @@ class TrainDepartureTest {
   }
 
   @Test
-  void getTracks() {
-    assertEquals("Platform 1", trainDepartureTest.getTracks());
+  void getLine() {
+    assertEquals("3", trainDepartureTest.getLine());
+  }
+
+  @Test
+  void getTrackNumber() {
+    assertEquals("Platform 1", trainDepartureTest.getTrackNumber());
 
   }
 
@@ -42,8 +47,13 @@ class TrainDepartureTest {
     assertEquals(LocalTime.of(12, 0), trainDepartureTest.getDepartureTime());
   }
   @Test
-  void NegativeGetTracks() {
-    assertNotEquals("Platform 2", trainDepartureTest.getTracks());
+  void NegativeGetTrackNumber() {
+    assertNotEquals("Platform 2", trainDepartureTest.getTrackNumber());
+  }
+
+  @Test
+  void NegativeGetLine() {
+    assertNotEquals("4", trainDepartureTest.getLine());
   }
   @Test
   void NegativeGetDestination() {
@@ -65,16 +75,19 @@ class TrainDepartureTest {
     trainDepartureTest.setTrainNumber(2);
     assertNotEquals(3, trainDepartureTest.getTrainNumber());
   }
+
   @Test
-  void setTracks() {
-    trainDepartureTest.setTracks("Platform 2");
-    assertEquals("Platform 2", trainDepartureTest.getTracks());
+  void setLine() {
+    trainDepartureTest.setLine("4");
+    assertEquals("4", trainDepartureTest.getLine());
   }
+
   @Test
-  void NegativeSetTracks() {
-    trainDepartureTest.setTracks("Platform 2");
-    assertNotEquals("Platform 1", trainDepartureTest.getTracks());
+  void NegativeSetLine() {
+    trainDepartureTest.setLine("4");
+    assertNotEquals("3", trainDepartureTest.getLine());
   }
+
   @Test
   void setDestination() {
     trainDepartureTest.setDestination("Paris");
@@ -84,6 +97,17 @@ class TrainDepartureTest {
   void NegativeSetDestination() {
     trainDepartureTest.setDestination("Paris");
     assertNotEquals("Madrid", trainDepartureTest.getDestination());
+  }
+
+  @Test
+  void setTrackNumber() {
+    trainDepartureTest.setTrackNumber("Platform 2");
+    assertEquals("Platform 2", trainDepartureTest.getTrackNumber());
+  }
+  @Test
+  void NegativeSetTrackNumber() {
+    trainDepartureTest.setTrackNumber("Platform 2");
+    assertNotEquals("Platform 1", trainDepartureTest.getTrackNumber());
   }
   @Test
   void setDepartureTime() {

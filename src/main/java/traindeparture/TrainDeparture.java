@@ -11,11 +11,13 @@ public class TrainDeparture {
 
   private int trainNumber;
 
-  private String tracks;
+  private String line;
   private String destination;
+
+  private String trackNumber;
   private LocalTime departureTime;
   private LocalTime delay;
-  private boolean isVaild = true;
+  private boolean isValid = true;
 
 
   // constructor
@@ -25,15 +27,18 @@ public class TrainDeparture {
    * tracks, destination, and departure time.
    *
    * @param trainNumber   The train number is represented by a String
-   * @param tracks        The tracks are represented by a String
+   * @param line          The line is represented by a String
    * @param destination   The destination is represented by a String
+   * @param trackNumber       The tracks are represented by a String
    * @param departureTime The departure time is represented by LocalTime
+   * @param delay         The delay time is represented by LocalTime
    */
-  public TrainDeparture(int trainNumber, String tracks, String destination,
+  public TrainDeparture(int trainNumber, String line, String destination, String trackNumber,
       LocalTime departureTime, LocalTime delay) {
     setTrainNumber(trainNumber);
-    setTracks(tracks);
+    setLine(line);
     setDestination(destination);
+    setTrackNumber(trackNumber);
     setDepartureTime(departureTime);
     setDelay(delay);
   }
@@ -51,13 +56,13 @@ public class TrainDeparture {
     return trainNumber;
   }
 
-  /**
+/**
    * Get the tracks.
    *
    * @return The tracks as a String.
    */
-  public String getTracks() {
-    return tracks;
+  public String getLine() {
+    return line;
   }
 
   /**
@@ -67,6 +72,15 @@ public class TrainDeparture {
    */
   public String getDestination() {
     return destination;
+  }
+
+  /**
+   * Get the tracks.
+   *
+   * @return The tracks as a String.
+   */
+  public String getTrackNumber() {
+    return trackNumber;
   }
 
   /**
@@ -100,22 +114,18 @@ public class TrainDeparture {
     if (trainNumber > 0) {
       this.trainNumber = trainNumber;
     } else {
-      isVaild = false;
+      isValid = false;
     }
   }
 
-  /**
-   * Set the tracks.
-   *
-   * @param tracks The tracks as a String.
-   */
-  public void setTracks(String tracks) {
-    if (tracks != null) {
-      this.tracks = tracks;
+  public void setLine(String line) {
+    if (line != null) {
+      this.line = line;
     } else {
-      isVaild = false;
+      isValid = false;
     }
   }
+
 
   /**
    * Set the destination.
@@ -127,17 +137,35 @@ public class TrainDeparture {
     if (destination != null) {
       this.destination = destination;
     } else {
-      isVaild = false;
+      isValid = false;
     }
   }
+
+  /**
+   * Set the tracks.
+   *
+   * @param trackNumber The trackNumber as a String.
+   */
+  public void setTrackNumber(String trackNumber) {
+    if (trackNumber != null) {
+      this.trackNumber = trackNumber;
+    } else {
+      isValid = false;
+    }
+  }
+
   /**
    * Set the departure time.
    *
    * @param departureTime The departure time as a LocalTime.
    */
   public void setDepartureTime(LocalTime departureTime) {
-   this.departureTime = departureTime;
+    if (departureTime != null) {
+      this.departureTime = departureTime;
+    } else {
+        isValid = false;
     }
+  }
 
   /**
    * Set the delay time.
@@ -148,6 +176,13 @@ public class TrainDeparture {
     this.delay = delay;
   }
 
+  public void addDelay(LocalTime additionalDelay) {
+    delay = delay.plusHours(additionalDelay.getHour()).plusMinutes(additionalDelay.getMinute());
+  }
+
+  public void assignTrack(String trackNumber) {
+    this.trackNumber = trackNumber;
+  }
 
 
 

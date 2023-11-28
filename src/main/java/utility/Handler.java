@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 
     /**
-     * Leser en streng fra brukeren med angitt meldingstype.
+     * Leser en streng fra brukeren med angit t meldingstype.
      *
      * @param typeOfInput Typen input (for eksempel "fornavn").
      * @return Den leste strengen.
