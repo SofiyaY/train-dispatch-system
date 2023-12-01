@@ -1,6 +1,9 @@
 package edu.ntnu.stud;
 
+import trainschedule.TrainSchedule;
 
+import java.util.Scanner;
+import trainschedule.TrainScheduleUI;
 import traindeparture.TrainDepartureUI;
 
 /**
@@ -9,13 +12,13 @@ import traindeparture.TrainDepartureUI;
 public class TrainDispatchApp {
 
   public static void main(String[] args) {
-    TrainDepartureUI trainDepartureUI = new TrainDepartureUI();
-
-    trainDepartureUI.start();
+    // TrainDepartureUI trainDepartureUI = new TrainDepartureUI();
+    //trainDepartureUI.start();
+   // Scanner scanner = new Scanner(System.in);
+    TrainScheduleUI trainScheduleUI = new TrainScheduleUI();
+    trainScheduleUI.start();
 
 
   }
 
-    //test 123
-    //test2
 }
