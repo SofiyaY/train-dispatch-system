@@ -1,36 +1,39 @@
 package trainschedule;
 
+import traindeparture.TrainDepartureUI;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.Scanner;
 import java.util.List;
 
   /**
-   * TrainScheduleUI interagerer med TrainSchedule ved å vise en meny og lese brukerinput.
-   * Denne klassen administrerer programflyten for togplanen.
-   *
+   * TrainScheduleUI class manages the user interface for the train schedule.
+   * This class interacts with TrainSchedule by displaying a menu and reading user input.
+   * This class manages the program flow for the train schedule.*
    * @author Sofiya Yasim Ibrahim Ali
-   * @version 1.0
+   * @version 1.0 24. November 2023
    */
   public class TrainScheduleUI {
-    private InitializeTrainDeparture initializer;
+    private TrainDepartureUI initializer;
     private TrainSchedule trainSchedule;
     private Scanner scanner;
 
     /**
-     * Oppretter en TrainScheduleUI-instans og initialiserer TrainSchedule og Scanner.
+     * Constructor for TrainScheduleUI.
+     * Initializes the train schedule and scanner.
+     * Initializes the initializer for the already existing train departures.
      */
     public TrainScheduleUI() {
       trainSchedule = new TrainSchedule();
       scanner = new Scanner(System.in);
-      initializer = new InitializeTrainDeparture();
+      initializer = new TrainDepartureUI();
     }
 
     /**
-     * Starter togplanapplikasjonen og viser hovedmenyen for brukerinteraksjon.
+     * Starts the train schedule app and displays the menu.
      */
     public void start() {
-      initializer.initializeAndAddDepartures(trainSchedule);
+      welcome();
       int choice = 0;
 
       while (choice != 6) {
@@ -54,7 +57,7 @@ import java.util.List;
             displayAllTrainDepartures();
             break;
           case 6:
-            System.out.println("Exiting Train Schedule Menu.");
+            exit();
             break;
           default:
             System.out.println("Invalid choice. Please enter a valid option.");
@@ -64,7 +67,7 @@ import java.util.List;
     }
 
     /**
-     * Viser hovedmenyen for togplanapplikasjonen.
+     * Displays the menu for the train schedule.
      */
     public void displayMenu() {
       System.out.println("\nTrain Schedule Menu:");
@@ -78,33 +81,44 @@ import java.util.List;
     }
 
     /**
-     * Legger til en togavgang basert på brukerinput.
+     * Adds a new train departure based on user input.
      */
-    private void addTrainDepartureFromInput() {
-      System.out.println("Enter train number:");
-      int trainNumber = Integer.parseInt(scanner.nextLine());
+      private void addTrainDepartureFromInput() {
+        System.out.println("Enter train number:");
+        int trainNumber = Integer.parseInt(scanner.nextLine());
 
-      System.out.println("Enter line:");
-      String line = scanner.nextLine();
+        System.out.println("Enter line:");
+        String line = scanner.nextLine();
 
-      System.out.println("Enter destination:");
-      String destination = scanner.nextLine();
+        System.out.println("Enter destination:");
+        String destination = scanner.nextLine();
 
-      System.out.println("Enter track number:");
-      String trackNumber = scanner.nextLine();
+        System.out.println("Enter track number:");
+        String trackNumber = scanner.nextLine();
 
-      System.out.println("Enter departure time (HH:mm):");
-      LocalTime departureTime = LocalTime.parse(scanner.nextLine());
+        System.out.println("Enter departure time (HH:mm):");
+        LocalTime departureTime = LocalTime.parse(scanner.nextLine());
 
-      System.out.println("Enter delay time (HH:mm):");
-      LocalTime delay = LocalTime.parse(scanner.nextLine());
+        System.out.println("Enter delay time (HH:mm):");
+        LocalTime delay = LocalTime.parse(scanner.nextLine());
 
-      TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
-      trainSchedule.addTrainDeparture(newDeparture);
-    }
+        TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
+
+        // Legge til ekstra forsinkelse
+        System.out.println("Enter additional delay time (HH:mm):");
+        LocalTime additionalDelay = LocalTime.parse(scanner.nextLine());
+        newDeparture.addDelay(additionalDelay);
+
+        // Tildele spor til togavgang
+        System.out.println("Enter track number to assign:");
+        String assignedTrack = scanner.nextLine();
+        newDeparture.assignTrack(assignedTrack);
+
+        trainSchedule.addTrainDeparture(newDeparture);
+      }
 
     /**
-     * Søker etter togavgang basert på tognummer gitt av brukeren.
+     * Searches for a train departure based on train number given by the user.
      */
     private void searchByTrainNumberFromInput() {
       System.out.println("Enter train number to search:");
@@ -119,7 +133,7 @@ import java.util.List;
     }
 
     /**
-     * Søker etter togavganger med en gitt destinasjon basert på brukerinput.
+     * Searches for train departures based on destination given by the user.
      */
     private void searchByDestinationFromInput() {
       System.out.println("Enter destination to search:");
@@ -136,7 +150,7 @@ import java.util.List;
     }
 
     /**
-     * Fjerner togavganger før et angitt tidspunkt basert på brukerinput.
+     * Removes train departures scheduled before a specific time based on user input.
      */
     private void removeDeparturesBeforeTimeFromInput() {
       System.out.println("Enter time to remove departures before (HH:mm):");
@@ -147,9 +161,9 @@ import java.util.List;
     }
 
     /**
-     * Viser detaljer om en gitt togavgang.
+     * Shows the details of a train departure.
      *
-     * @param departure TrainDeparture-objektet som skal vises.
+     * @param departure Train departure to display details for.
      */
     private void displayTrainDepartureDetails(TrainDeparture departure) {
       System.out.println("Train Departure found:");
@@ -159,13 +173,15 @@ import java.util.List;
       System.out.println("Track Number: " + departure.getTrackNumber());
       System.out.println("Departure Time: " + departure.getDepartureTime());
       System.out.println("Delay: " + departure.getDelay());
+      System.out.println();
     }
 
     /**
-     * Viser alle togavganger.
+     * Displays all train departures.
      */
     private void displayAllTrainDepartures() {
-      List<TrainDeparture> allDepartures = trainSchedule.getTrainDepartures();
+      initializer.initializeAndAddDepartures(trainSchedule);
+      List<TrainDeparture> allDepartures = trainSchedule.getSortedTrainDepartures();
       if (!allDepartures.isEmpty()) {
         for (TrainDeparture departure : allDepartures) {
           displayTrainDepartureDetails(departure);
@@ -176,9 +192,9 @@ import java.util.List;
     }
 
     /**
-     * Henter brukerens valg fra menyen.
+     * Gets the users choice from the menu.
      *
-     * @return Brukerens valg som en heltallig verdi.
+     * @return The users choice as an int.
      */
     private int getChoiceFromUser() {
       int choice;
@@ -192,7 +208,17 @@ import java.util.List;
       }
       return choice;
     }
-  }
 
+
+    public void welcome() {
+      System.out.println("-------------------------------");
+      System.out.println("Welcome to Train Departure Menu");
+      displayMenu();
+      System.out.println("-------------------------------");
+    }
+
+    public void exit() {
+      System.out.println("Exiting Train Departure Menu - Have a nice day :)");
+    }}
 
 

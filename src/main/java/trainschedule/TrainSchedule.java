@@ -1,66 +1,63 @@
 /**
- * The TrainSchedule class manages a list of TrainDeparture objects and provides a menu-driven interface
+ * The TrainSchedule class manages a list of TrainDeparture objects
+ * and provides a menu-driven interface
  * for adding, searching, and manipulating train departure information.
  */
 package trainschedule;
 
+import java.util.Comparator;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.HashMap;
 
 /**
  * TrainSchedule class manages train departures including addition, search, and removal based on different criteria.
  */
 public class TrainSchedule {
-  private List<TrainDeparture> trainDepartures;
+  private HashMap<Integer, TrainDeparture> trainDeparturesMap;
 
   /**
-   * Constructs a TrainSchedule object with an empty list of TrainDeparture objects.
+   * Constructor for TrainSchedule.
+   * Initializes the train departures HashMap.
    */
   public TrainSchedule() {
-    trainDepartures = new ArrayList<>();
+    trainDeparturesMap = new HashMap<>();
   }
 
   /**
-   * Adds a train departure to the schedule if it doesn't already exist.
-   *
-   * @param departure TrainDeparture object to be added.
+   * Adds a train departure to the list of train departures.
+   * If a train departure with the same train number already exists, it will not be added.
+   * @param departure
    */
   public void addTrainDeparture(TrainDeparture departure) {
-    if (!trainDepartures.contains(departure)) {
-      trainDepartures.add(departure);
+    if (!trainDeparturesMap.containsKey(departure.getTrainNumber())) {
+      trainDeparturesMap.put(departure.getTrainNumber(), departure);
       System.out.println("Train Departure added successfully.");
     } else {
-      System.out.println("Train Departure already exists.");
+      System.out.println("Train Departure with the same train number already exists.");
     }
   }
 
   /**
-   * Searches for a train departure by train number.
-   *
-   * @param trainNumber Train number to search for.
-   * @return TrainDeparture object if found, otherwise null.
+   * Retrieves the list of all train departures.
+   * @param trainNumber The train number to search for.
+   * @return List of all TrainDeparture objects.
    */
   public TrainDeparture searchByTrainNumber(int trainNumber) {
-    for (TrainDeparture departure : trainDepartures) {
-      if (departure.getTrainNumber() == trainNumber) {
-        return departure;
-      }
-    }
-    return null;
+    return trainDeparturesMap.getOrDefault(trainNumber, null);
   }
 
   /**
-   * Searches for train departures with a specific destination.
-   *
-   * @param destination Destination to search for.
-   * @return List of TrainDeparture objects matching the destination.
+   * Searches for train departures based on destination.
+   * @param destination The destination to search for.
+   * @return List of matching TrainDeparture objects.
    */
   public List<TrainDeparture> searchByDestination(String destination) {
     List<TrainDeparture> matchingDepartures = new ArrayList<>();
-    for (TrainDeparture departure : trainDepartures) {
+    for (TrainDeparture departure : trainDeparturesMap.values()) {
       if (departure.getDestination().equalsIgnoreCase(destination)) {
         matchingDepartures.add(departure);
       }
@@ -74,7 +71,7 @@ public class TrainSchedule {
    * @param time Time threshold to remove departures before.
    */
   public void removeDeparturesBeforeTime(LocalTime time) {
-    Iterator<TrainDeparture> iterator = trainDepartures.iterator();
+    Iterator<TrainDeparture> iterator = trainDeparturesMap.values().iterator();
     while (iterator.hasNext()) {
       TrainDeparture departure = iterator.next();
       if (departure.getDepartureTime().isBefore(time)) {
@@ -84,12 +81,13 @@ public class TrainSchedule {
   }
 
   /**
-   * Retrieves the list of all train departures.
-   *
+    * Retrieves the list of all train departures.
    * @return List of all TrainDeparture objects.
-   */
-  public List<TrainDeparture> getTrainDepartures() {
-    return trainDepartures;
+    */
+  public List<TrainDeparture> getSortedTrainDepartures() {
+    List<TrainDeparture> sortedDepartures = new ArrayList<>(trainDeparturesMap.values());
+    sortedDepartures.sort(Comparator.comparing(TrainDeparture::getDepartureTime));
+    return sortedDepartures;
   }
 }
 
