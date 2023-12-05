@@ -106,7 +106,6 @@ public class TrainDeparture {
 
   /**
    * Set the train number.
-   *
    * @param trainNumber The train number as a String.
    */
 
@@ -118,6 +117,10 @@ public class TrainDeparture {
     }
   }
 
+  /**
+   * Set the tracks.
+   * @param line
+   */
   public void setLine(String line) {
     if (line != null) {
       this.line = line;
@@ -129,7 +132,6 @@ public class TrainDeparture {
 
   /**
    * Set the destination.
-   *
    * @param destination The destination as a String.
    */
 
@@ -175,15 +177,6 @@ public class TrainDeparture {
   public void setDelay(LocalTime delay) {
     this.delay = delay;
   }
-
-  public void addDelay(LocalTime additionalDelay) {
-    delay = delay.plusHours(additionalDelay.getHour()).plusMinutes(additionalDelay.getMinute());
-  }
-
-  public void assignTrack(String trackNumber) {
-    this.trackNumber = trackNumber;
-  }
-
 
 
 }

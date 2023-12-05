@@ -27,6 +27,7 @@ import java.util.List;
       trainSchedule = new TrainSchedule();
       scanner = new Scanner(System.in);
       initializer = new TrainDepartureUI();
+      initializer.initializeAndAddDepartures(trainSchedule);
     }
 
     /**
@@ -70,7 +71,7 @@ import java.util.List;
      * Displays the menu for the train schedule.
      */
     public void displayMenu() {
-      System.out.println("\nTrain Schedule Menu:");
+      System.out.println("Train Schedule Menu:");
       System.out.println("1. Add Train Departure");
       System.out.println("2. Search by Train Number");
       System.out.println("3. Search by Destination");
@@ -103,16 +104,6 @@ import java.util.List;
         LocalTime delay = LocalTime.parse(scanner.nextLine());
 
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
-
-        // Legge til ekstra forsinkelse
-        System.out.println("Enter additional delay time (HH:mm):");
-        LocalTime additionalDelay = LocalTime.parse(scanner.nextLine());
-        newDeparture.addDelay(additionalDelay);
-
-        // Tildele spor til togavgang
-        System.out.println("Enter track number to assign:");
-        String assignedTrack = scanner.nextLine();
-        newDeparture.assignTrack(assignedTrack);
 
         trainSchedule.addTrainDeparture(newDeparture);
       }
@@ -177,10 +168,12 @@ import java.util.List;
     }
 
     /**
-     * Displays all train departures.
+     * Displays the already existing train departures.
+     * Including the ones that have been added by the user.
+     * If no train departures exist, a message is displayed.
+     * If train departures exist, the details of each train departure is displayed.
      */
     private void displayAllTrainDepartures() {
-      initializer.initializeAndAddDepartures(trainSchedule);
       List<TrainDeparture> allDepartures = trainSchedule.getSortedTrainDepartures();
       if (!allDepartures.isEmpty()) {
         for (TrainDeparture departure : allDepartures) {
@@ -209,7 +202,9 @@ import java.util.List;
       return choice;
     }
 
-
+    /**
+     * Displays a welcome message for the train schedule before displaying the menu.
+     */
     public void welcome() {
       System.out.println("-------------------------------");
       System.out.println("Welcome to Train Departure Menu");
@@ -217,6 +212,9 @@ import java.util.List;
       System.out.println("-------------------------------");
     }
 
+    /**
+     * Displays a goodbye message for the train schedule before exiting the program.
+     */
     public void exit() {
       System.out.println("Exiting Train Departure Menu - Have a nice day :)");
     }}

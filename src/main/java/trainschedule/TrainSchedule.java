@@ -80,6 +80,7 @@ public class TrainSchedule {
     }
   }
 
+
   /**
     * Retrieves the list of all train departures.
    * @return List of all TrainDeparture objects.

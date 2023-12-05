@@ -7,6 +7,11 @@ import trainschedule.TrainScheduleUI;
  */
 public class TrainDispatchApp {
 
+  /**
+   * The main method for the train dispatch application.
+   * This method starts the train schedule app.
+   * @param args
+   */
   public static void main(String[] args) {
     TrainScheduleUI trainScheduleUI = new TrainScheduleUI();
     trainScheduleUI.start();
