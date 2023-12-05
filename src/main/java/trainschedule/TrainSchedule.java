@@ -35,7 +35,6 @@ public class TrainSchedule {
   public void addTrainDeparture(TrainDeparture departure) {
     if (!trainDeparturesMap.containsKey(departure.getTrainNumber())) {
       trainDeparturesMap.put(departure.getTrainNumber(), departure);
-      System.out.println("Train Departure added successfully.");
     } else {
       System.out.println("Train Departure with the same train number already exists.");
     }

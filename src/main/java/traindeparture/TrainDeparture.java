@@ -14,10 +14,10 @@ public class TrainDeparture {
   private String line;
   private String destination;
 
-  private String trackNumber;
+  private int trackNumber;
   private LocalTime departureTime;
   private LocalTime delay;
-  private boolean isValid = true;
+  private boolean isValid;
 
 
   // constructor
@@ -33,7 +33,7 @@ public class TrainDeparture {
    * @param departureTime The departure time is represented by LocalTime
    * @param delay         The delay time is represented by LocalTime
    */
-  public TrainDeparture(int trainNumber, String line, String destination, String trackNumber,
+  public TrainDeparture(int trainNumber, String line, String destination, int trackNumber,
       LocalTime departureTime, LocalTime delay) {
     setTrainNumber(trainNumber);
     setLine(line);
@@ -43,9 +43,6 @@ public class TrainDeparture {
     setDelay(delay);
   }
 
-  /**
-   * Getters
-   */
 
   /**
    * Get the train number.
@@ -79,7 +76,7 @@ public class TrainDeparture {
    *
    * @return The tracks as a String.
    */
-  public String getTrackNumber() {
+  public int getTrackNumber() {
     return trackNumber;
   }
 
@@ -100,9 +97,6 @@ public class TrainDeparture {
     return delay;
   }
 
-  /**
-   * Setters.
-   */
 
   /**
    * Set the train number.
@@ -112,6 +106,7 @@ public class TrainDeparture {
   public void setTrainNumber(int trainNumber) {
     if (trainNumber > 0) {
       this.trainNumber = trainNumber;
+      isValid = true;
     } else {
       isValid = false;
     }
@@ -124,6 +119,7 @@ public class TrainDeparture {
   public void setLine(String line) {
     if (line != null) {
       this.line = line;
+      isValid = true;
     } else {
       isValid = false;
     }
@@ -138,6 +134,7 @@ public class TrainDeparture {
   public void setDestination(String destination) {
     if (destination != null) {
       this.destination = destination;
+      isValid = true;
     } else {
       isValid = false;
     }
@@ -148,9 +145,10 @@ public class TrainDeparture {
    *
    * @param trackNumber The trackNumber as a String.
    */
-  public void setTrackNumber(String trackNumber) {
-    if (trackNumber != null) {
+  public void setTrackNumber(int trackNumber) {
+    if (trackNumber != 0) {
       this.trackNumber = trackNumber;
+      isValid = true;
     } else {
       isValid = false;
     }
@@ -164,6 +162,7 @@ public class TrainDeparture {
   public void setDepartureTime(LocalTime departureTime) {
     if (departureTime != null) {
       this.departureTime = departureTime;
+      isValid = true;
     } else {
         isValid = false;
     }

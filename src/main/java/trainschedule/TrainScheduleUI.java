@@ -1,5 +1,6 @@
 package trainschedule;
 
+import printer.TrainDeparturePrinter;
 import traindeparture.TrainDepartureUI;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
@@ -17,10 +18,11 @@ import java.util.List;
     private TrainDepartureUI initializer;
     private TrainSchedule trainSchedule;
     private Scanner scanner;
+    private TrainDeparturePrinter departurePrinter;
 
     /**
      * Constructor for TrainScheduleUI.
-     * Initializes the train schedule and scanner.
+     * Initializes the train schedule, scanner and departure printer.
      * Initializes the initializer for the already existing train departures.
      */
     public TrainScheduleUI() {
@@ -28,6 +30,7 @@ import java.util.List;
       scanner = new Scanner(System.in);
       initializer = new TrainDepartureUI();
       initializer.initializeAndAddDepartures(trainSchedule);
+      departurePrinter = new TrainDeparturePrinter();
     }
 
     /**
@@ -95,7 +98,7 @@ import java.util.List;
         String destination = scanner.nextLine();
 
         System.out.println("Enter track number:");
-        String trackNumber = scanner.nextLine();
+        int trackNumber = Integer.parseInt(scanner.nextLine());
 
         System.out.println("Enter departure time (HH:mm):");
         LocalTime departureTime = LocalTime.parse(scanner.nextLine());
@@ -157,14 +160,7 @@ import java.util.List;
      * @param departure Train departure to display details for.
      */
     private void displayTrainDepartureDetails(TrainDeparture departure) {
-      System.out.println("Train Departure found:");
-      System.out.println("Train Number: " + departure.getTrainNumber());
-      System.out.println("Line: " + departure.getLine());
-      System.out.println("Destination: " + departure.getDestination());
-      System.out.println("Track Number: " + departure.getTrackNumber());
-      System.out.println("Departure Time: " + departure.getDepartureTime());
-      System.out.println("Delay: " + departure.getDelay());
-      System.out.println();
+      departurePrinter.printTrainDepartureDetails(departure);
     }
 
     /**
@@ -208,7 +204,6 @@ import java.util.List;
     public void welcome() {
       System.out.println("-------------------------------");
       System.out.println("Welcome to Train Departure Menu");
-      displayMenu();
       System.out.println("-------------------------------");
     }
 
