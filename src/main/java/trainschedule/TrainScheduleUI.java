@@ -1,6 +1,7 @@
 package trainschedule;
 
 import printer.TrainDeparturePrinter;
+import utility.InputHandler;
 import traindeparture.TrainDepartureUI;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
@@ -15,19 +16,26 @@ import java.util.List;
    * @version 1.0 24. November 2023
    */
   public class TrainScheduleUI {
+
+    /**
+     * Fields for TrainScheduleUI.
+     * Initializes the scanner to read user input.
+     * Initializes the initializer for the already existing train departures.
+     * Initializes the train schedule, scanner and departure printer.
+     */
     private TrainDepartureUI initializer;
     private TrainSchedule trainSchedule;
-    private Scanner scanner;
+    private InputHandler inputHandler;
     private TrainDeparturePrinter departurePrinter;
 
     /**
      * Constructor for TrainScheduleUI.
-     * Initializes the train schedule, scanner and departure printer.
+     * Initializes the train schedule, input handler, scanner and departure printer.
      * Initializes the initializer for the already existing train departures.
      */
     public TrainScheduleUI() {
       trainSchedule = new TrainSchedule();
-      scanner = new Scanner(System.in);
+      inputHandler = new InputHandler();
       initializer = new TrainDepartureUI();
       initializer.initializeAndAddDepartures(trainSchedule);
       departurePrinter = new TrainDeparturePrinter();
@@ -39,10 +47,9 @@ import java.util.List;
     public void start() {
       welcome();
       int choice = 0;
-
       while (choice != 6) {
         displayMenu();
-        choice = getChoiceFromUser();
+        choice = inputHandler.readIntegerInput();
 
         switch (choice) {
           case 1:
@@ -68,6 +75,7 @@ import java.util.List;
             break;
         }
       }
+      inputHandler.closeScanners(); // Close scanners when done
     }
 
     /**
@@ -82,25 +90,24 @@ import java.util.List;
      */
       private void addTrainDepartureFromInput() {
         departurePrinter.printEnterTrainNumber();
-        int trainNumber = Integer.parseInt(scanner.nextLine());
+        int trainNumber = inputHandler.readIntegerInput();
 
         departurePrinter.printEnterLine();
-        String line = scanner.nextLine();
+        String line = inputHandler.readStringInput();
 
         departurePrinter.printEnterDestination();
-        String destination = scanner.nextLine();
+        String destination = inputHandler.readStringInput();
 
         departurePrinter.printEnterTrackNumber();
-        int trackNumber = Integer.parseInt(scanner.nextLine());
+        int trackNumber = inputHandler.readIntegerInput();
 
         departurePrinter.printEnterDepartureTime();
-        LocalTime departureTime = LocalTime.parse(scanner.nextLine());
+        LocalTime departureTime = LocalTime.parse(inputHandler.readStringInput());
 
         departurePrinter.printEnterDelayTime();
-        LocalTime delay = LocalTime.parse(scanner.nextLine());
+        LocalTime delay = LocalTime.parse(inputHandler.readStringInput());
 
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
-
         trainSchedule.addTrainDeparture(newDeparture);
       }
 
@@ -108,14 +115,14 @@ import java.util.List;
      * Searches for a train departure based on train number given by the user.
      */
     private void searchByTrainNumberFromInput() {
-      System.out.println("Enter train number to search:");
-      int trainNumber = Integer.parseInt(scanner.nextLine());
+      departurePrinter.printEnterTrainNumberToSearch();
+      int trainNumber = inputHandler.readIntegerInput();
 
       TrainDeparture foundDeparture = trainSchedule.searchByTrainNumber(trainNumber);
       if (foundDeparture != null) {
         displayTrainDepartureDetails(foundDeparture);
       } else {
-        System.out.println("Train departure not found.");
+        departurePrinter.printTrainDepartureNotFound();
       }
     }
 
@@ -123,8 +130,8 @@ import java.util.List;
      * Searches for train departures based on destination given by the user.
      */
     private void searchByDestinationFromInput() {
-      System.out.println("Enter destination to search:");
-      String destination = scanner.nextLine();
+      departurePrinter.printEnterDestinationToSearch();
+      String destination = inputHandler.readStringInput();
 
       List<TrainDeparture> matchingDepartures = trainSchedule.searchByDestination(destination);
       if (!matchingDepartures.isEmpty()) {
@@ -132,7 +139,7 @@ import java.util.List;
           displayTrainDepartureDetails(departure);
         }
       } else {
-        System.out.println("No matching train departures found.");
+        departurePrinter.printNoMatchingDepartures();
       }
     }
 
@@ -141,7 +148,7 @@ import java.util.List;
      */
     private void removeDeparturesBeforeTimeFromInput() {
       departurePrinter.printEnterTimeToRemoveDepartures();
-      LocalTime time = LocalTime.parse(scanner.nextLine());
+      LocalTime time = LocalTime.parse(inputHandler.readStringInput());
 
       trainSchedule.removeDeparturesBeforeTime(time);
       departurePrinter.printDeparturesRemoved(time);
@@ -171,24 +178,6 @@ import java.util.List;
       } else {
         departurePrinter.printNoDeparturesAvailable();
       }
-    }
-
-    /**
-     * Gets the users choice from the menu.
-     *
-     * @return The users choice as an int.
-     */
-    private int getChoiceFromUser() {
-      int choice;
-      while (true) {
-        try {
-          choice = Integer.parseInt(scanner.nextLine());
-          break;
-        } catch (NumberFormatException e) {
-          departurePrinter.printInvalidInput();
-        }
-      }
-      return choice;
     }
 
     /**

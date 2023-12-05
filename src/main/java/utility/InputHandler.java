@@ -3,68 +3,58 @@ package utility;
 import java.util.Scanner;
 
 /**
- * InputHandler class handles user input operations for the Train Departure project.
+ * The InputHandler class manages user input operations for the Train Departure project.
+ * It handles reading user input using a Scanner object.
  */
 public class InputHandler {
-
-  private Scanner scanner;
+  private Scanner intScanner;
+  private Scanner stringScanner;
 
   /**
-   * Constructor for InputHandler class.
-   * Initializes the scanner to read user input.
+   * Constructor for InputHandler class that initializes scanners for integers and strings.
    */
   public InputHandler() {
-    scanner = new Scanner(System.in);
+    intScanner = new Scanner(System.in);
+    stringScanner = new Scanner(System.in);
   }
 
   /**
-   * Reads a string input from the user with the specified input type.
+   * Reads an integer input from the user.
    *
-   * @param inputType The type of input
-   * @return The string input provided by the user.
-   */
-  public String readStringInput(String inputType) {
-    String inputString = "";
-    boolean flag = false;
-    while (!flag) {
-      System.out.println("Please input the " + inputType + ":");
-      if (!scanner.hasNextInt()) {
-        inputString = scanner.nextLine();
-        flag = true;
-      } else {
-        System.out.println("Please enter a valid string!");
-        scanner.next();
-      }
-    }
-    return inputString;
-  }
-
-  /**
-   * Reads an integer input from the user with the specified input type.
-   *
-   * @param inputType The type of input
    * @return The integer input provided by the user.
    */
-  public int readIntegerInput(String inputType) {
-    int inputInteger = 0;
-    boolean flag = false;
-    while (!flag) {
-      System.out.println("Please input the " + inputType + ":");
-      if (scanner.hasNextInt()) {
-        inputInteger = scanner.nextInt();
-        flag = true;
+  public int readIntegerInput() {
+    while (true) {
+      if (intScanner.hasNextInt()) {
+        return intScanner.nextInt();
       } else {
-        System.out.println("Please enter a valid integer!");
-        scanner.next();
+        System.out.println("Invalid input! Please enter an integer.");
+        intScanner.next(); // Consume invalid input
       }
     }
-    return inputInteger;
   }
 
   /**
-   * Closes the scanner object.
+   * Reads a string input from the user.
+   *
+   * @return The string input provided by the user.
    */
-  public void closeScanner() {
-    scanner.close();
+  public String readStringInput() {
+    while (true) {
+      if (stringScanner.hasNextLine()) {
+        return stringScanner.nextLine();
+      } else {
+        System.out.println("Invalid input! Please enter a valid string.");
+        stringScanner.next(); // Consume invalid input
+      }
+    }
+  }
+
+  /**
+   * Closes the scanners.
+   */
+  public void closeScanners() {
+    intScanner.close();
+    stringScanner.close();
   }
 }
