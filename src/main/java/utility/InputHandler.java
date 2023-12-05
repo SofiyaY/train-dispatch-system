@@ -11,8 +11,6 @@ public class InputHandler {
   private Scanner intScanner;
   private Scanner stringScanner;
 
-  private Scanner localTimeScanner;
-
   /**
    * Constructor for InputHandler class that initializes scanners for integers and strings.
    */
