@@ -5,7 +5,6 @@ import utility.InputHandler;
 import traindeparture.TrainDepartureUI;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
-import java.util.Scanner;
 import java.util.List;
 
   /**
@@ -102,10 +101,10 @@ import java.util.List;
         int trackNumber = inputHandler.readIntegerInput();
 
         departurePrinter.printEnterDepartureTime();
-        LocalTime departureTime = LocalTime.parse(inputHandler.readStringInput());
+        LocalTime departureTime = LocalTime.parse(inputHandler.readLocalTimeInput());
 
         departurePrinter.printEnterDelayTime();
-        LocalTime delay = LocalTime.parse(inputHandler.readStringInput());
+        LocalTime delay = LocalTime.parse(inputHandler.readLocalTimeInput());
 
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
         trainSchedule.addTrainDeparture(newDeparture);

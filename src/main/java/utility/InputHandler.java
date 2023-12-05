@@ -1,5 +1,6 @@
 package utility;
 
+import java.time.LocalTime;
 import java.util.Scanner;
 
 /**
@@ -9,6 +10,8 @@ import java.util.Scanner;
 public class InputHandler {
   private Scanner intScanner;
   private Scanner stringScanner;
+
+  private Scanner localTimeScanner;
 
   /**
    * Constructor for InputHandler class that initializes scanners for integers and strings.
@@ -51,10 +54,34 @@ public class InputHandler {
   }
 
   /**
+   * Reads a time input from the user.
+   * @return The time input provided by the user.
+   */
+
+  public String readLocalTimeInput() {
+    while (true) {
+      String input = stringScanner.nextLine();
+      String[] parts = input.split(":");
+
+      if (parts.length == 2 && parts[0].matches("\\d+") && parts[1].matches("\\d+")) {
+        int hours = Integer.parseInt(parts[0]);
+        int minutes = Integer.parseInt(parts[1]);
+
+        if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+          return String.format("%02d:%02d", hours, minutes);
+        }
+      }
+
+      System.out.println("Invalid input! Please enter time in HH:mm format.");
+    }
+  }
+
+  /**
    * Closes the scanners.
    */
   public void closeScanners() {
     intScanner.close();
     stringScanner.close();
+
   }
 }
