@@ -64,7 +64,7 @@ import java.util.List;
             exit();
             break;
           default:
-            System.out.println("Invalid choice. Please enter a valid option.");
+            departurePrinter.printInvalidChoiceMessage();
             break;
         }
       }
@@ -74,36 +74,29 @@ import java.util.List;
      * Displays the menu for the train schedule.
      */
     public void displayMenu() {
-      System.out.println("Train Schedule Menu:");
-      System.out.println("1. Add Train Departure");
-      System.out.println("2. Search by Train Number");
-      System.out.println("3. Search by Destination");
-      System.out.println("4. Remove Departures Before Time");
-      System.out.println("5. Display All Departures");
-      System.out.println("6. Exit");
-      System.out.print("Enter your choice: ");
+     departurePrinter.printMenu();
     }
 
     /**
      * Adds a new train departure based on user input.
      */
       private void addTrainDepartureFromInput() {
-        System.out.println("Enter train number:");
+        departurePrinter.printEnterTrainNumber();
         int trainNumber = Integer.parseInt(scanner.nextLine());
 
-        System.out.println("Enter line:");
+        departurePrinter.printEnterLine();
         String line = scanner.nextLine();
 
-        System.out.println("Enter destination:");
+        departurePrinter.printEnterDestination();
         String destination = scanner.nextLine();
 
-        System.out.println("Enter track number:");
+        departurePrinter.printEnterTrackNumber();
         int trackNumber = Integer.parseInt(scanner.nextLine());
 
-        System.out.println("Enter departure time (HH:mm):");
+        departurePrinter.printEnterDepartureTime();
         LocalTime departureTime = LocalTime.parse(scanner.nextLine());
 
-        System.out.println("Enter delay time (HH:mm):");
+        departurePrinter.printEnterDelayTime();
         LocalTime delay = LocalTime.parse(scanner.nextLine());
 
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
@@ -147,11 +140,11 @@ import java.util.List;
      * Removes train departures scheduled before a specific time based on user input.
      */
     private void removeDeparturesBeforeTimeFromInput() {
-      System.out.println("Enter time to remove departures before (HH:mm):");
+      departurePrinter.printEnterTimeToRemoveDepartures();
       LocalTime time = LocalTime.parse(scanner.nextLine());
 
       trainSchedule.removeDeparturesBeforeTime(time);
-      System.out.println("Departures before " + time + " removed.");
+      departurePrinter.printDeparturesRemoved(time);
     }
 
     /**
@@ -176,7 +169,7 @@ import java.util.List;
           displayTrainDepartureDetails(departure);
         }
       } else {
-        System.out.println("No train departures available.");
+        departurePrinter.printNoDeparturesAvailable();
       }
     }
 
@@ -192,7 +185,7 @@ import java.util.List;
           choice = Integer.parseInt(scanner.nextLine());
           break;
         } catch (NumberFormatException e) {
-          System.out.println("Invalid input. Please enter a number.");
+          departurePrinter.printInvalidInput();
         }
       }
       return choice;
@@ -202,16 +195,14 @@ import java.util.List;
      * Displays a welcome message for the train schedule before displaying the menu.
      */
     public void welcome() {
-      System.out.println("-------------------------------");
-      System.out.println("Welcome to Train Departure Menu");
-      System.out.println("-------------------------------");
+      departurePrinter.printWelcomeMessage();
     }
 
     /**
      * Displays a goodbye message for the train schedule before exiting the program.
      */
     public void exit() {
-      System.out.println("Exiting Train Departure Menu - Have a nice day :)");
+      departurePrinter.printExitMessage();
     }}
 
 

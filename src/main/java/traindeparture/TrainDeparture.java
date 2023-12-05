@@ -53,7 +53,7 @@ public class TrainDeparture {
     return trainNumber;
   }
 
-/**
+  /**
    * Get the tracks.
    *
    * @return The tracks as a String.
@@ -114,7 +114,7 @@ public class TrainDeparture {
 
   /**
    * Set the tracks.
-   * @param line
+   * @param line The line as a String.
    */
   public void setLine(String line) {
     if (line != null) {
@@ -164,7 +164,7 @@ public class TrainDeparture {
       this.departureTime = departureTime;
       isValid = true;
     } else {
-        isValid = false;
+      isValid = false;
     }
   }
 
