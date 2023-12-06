@@ -1,9 +1,12 @@
 package edu.ntnu.stud;
 
-import trainschedule.TrainScheduleUI;
+import trainregister.TrainManager;
 
 /**
  * This is the main class for the train dispatch application.
+ *
+ * @author Sofiya Yasim Ibrahim Ali
+ * @version 1.0 24. November 2023
  */
 public class TrainDispatchApp {
 
@@ -13,7 +16,7 @@ public class TrainDispatchApp {
    * @param args The command line arguments.
    */
   public static void main(String[] args) {
-    TrainScheduleUI trainScheduleUI = new TrainScheduleUI();
+    TrainManager trainScheduleUI = new TrainManager();
     trainScheduleUI.start();
 
   }

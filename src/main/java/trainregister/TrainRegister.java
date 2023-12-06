@@ -1,12 +1,10 @@
-/**
- * The TrainSchedule class manages a list of TrainDeparture objects
- * and provides a menu-driven interface
- * for adding, searching, and manipulating train departure information.
- */
-package trainschedule;
-import java.util.Comparator;
+package trainregister;
+
+
 import printer.TrainDeparturePrinter;
 import traindeparture.TrainDeparture;
+
+import java.util.Comparator;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -14,17 +12,22 @@ import java.util.List;
 import java.util.HashMap;
 
 /**
- * TrainSchedule class manages train departures including add, search, and remove train departures based on different criteria.
+ * The TrainRegister class manages a list of TrainDeparture objects and provides a
+ * menu-driven interface for adding, searching, and removing train departure information.
+ *
+ * @author Sofiya Yasim Ibrahim Ali
+ * @version 1.0 24. November 2023
  */
-public class TrainSchedule {
+public class TrainRegister {
   private HashMap<Integer, TrainDeparture> trainDeparturesMap;
   private TrainDeparturePrinter departurePrinter;
 
   /**
-   * Constructor for TrainSchedule.
+   * Constructor for TrainRegister.
    * Initializes the train departures HashMap.
+   * Initializes the departure printer.
    */
-  public TrainSchedule() {
+  public TrainRegister() {
     trainDeparturesMap = new HashMap<>();
     departurePrinter = new TrainDeparturePrinter();
   }
@@ -91,5 +94,29 @@ public class TrainSchedule {
     sortedDepartures.sort(Comparator.comparing(TrainDeparture::getDepartureTime));
     return sortedDepartures;
   }
+
+  // I TrainSchedule-klassen:
+
+  public void assignTrackToDeparture(int trainNumber, int trackNumber) {
+    TrainDeparture departure = trainDeparturesMap.get(trainNumber);
+    if (departure != null) {
+      departure.setTrackNumber(trackNumber);
+    } else {
+      departurePrinter.printTrainDepartureNotFound();
+    }
+  }
+
+  public void addDelayToDeparture(int trainNumber, LocalTime delay) {
+    TrainDeparture departure = trainDeparturesMap.get(trainNumber);
+    if (departure != null) {
+      departure.setDelay(delay);
+    } else {
+      departurePrinter.printTrainDepartureNotFound();
+    }
+  }
+
+
+
+
 }
 

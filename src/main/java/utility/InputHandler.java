@@ -5,6 +5,9 @@ import java.util.Scanner;
 /**
  * The InputHandler class manages user input operations for the Train Departure project.
  * It handles reading user input using a Scanner object.
+ *
+ * @author Sofiya Yasim Ibrahim Ali
+ * @version 1.0 24. November 2023S
  */
 public class InputHandler {
   private Scanner intScanner;
@@ -20,8 +23,9 @@ public class InputHandler {
 
   /**
    * Reads an integer input from the user.
-   *
+   * The integer can be positive or negative.
    * @return The integer input provided by the user.
+   * @throws IllegalArgumentException if the input is not an integer.
    */
   public int readIntegerInput() {
     while (true) {
@@ -36,8 +40,9 @@ public class InputHandler {
 
   /**
    * Reads a string input from the user.
-   *
+   * The string can contain spaces.
    * @return The string input provided by the user.
+   * @throws IllegalArgumentException if the input is not a string.
    */
   public String readStringInput() {
     while (true) {
@@ -52,9 +57,10 @@ public class InputHandler {
 
   /**
    * Reads a time input from the user.
+   * The time must be in HH:mm format.
    * @return The time input provided by the user.
+   * @throws IllegalArgumentException if the time is not in HH:mm format.
    */
-
   public String readLocalTimeInput() {
     while (true) {
       String input = stringScanner.nextLine();

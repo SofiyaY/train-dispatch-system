@@ -4,8 +4,11 @@ import java.time.LocalTime;
 
 
 /**
- * This class represents train departures and provides methods to manage train schedules. The train
- * departure is represented by a train number, tracks, destination, and departure time.
+ * This class represents train departures and provides methods to manage train schedules.
+ * The train departure is represented by a train number, tracks, destination, and departure time.
+ *
+ * @author Sofiya Yasim Ibrahim Ali
+ * @version 1.0 24. November 2023
  */
 public class TrainDeparture {
 
