@@ -14,8 +14,7 @@ public class TrainDepartureUI {
    * @param trainSchedule The train schedule to add the train departures to.
    */
   public void initializeAndAddDepartures(TrainSchedule trainSchedule) {
-    TrainDeparture departure1 = new TrainDeparture(3012, "L1", "Oslo",
-        1, LocalTime.of(12, 0), LocalTime.of(0, 15));
+    TrainDeparture departure1 = new TrainDeparture(3012, "L1", "Oslo", 1, LocalTime.of(12, 0), LocalTime.of(0, 15));
     TrainDeparture departure2 = new TrainDeparture(203, "L2", "Trondheim", 2, LocalTime.of(13, 0), LocalTime.of(0, 15));
     TrainDeparture departure3 = new TrainDeparture(104, "L3", "Bergen", 3, LocalTime.of(14, 0), LocalTime.of(0, 15));
     TrainDeparture departure4 = new TrainDeparture(45, "L4", "Stavanger", 4, LocalTime.of(15, 0), LocalTime.of(0, 15));

@@ -1,6 +1,5 @@
 package utility;
 
-import java.time.LocalTime;
 import java.util.Scanner;
 
 /**
