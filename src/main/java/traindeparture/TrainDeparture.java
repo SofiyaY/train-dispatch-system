@@ -10,10 +10,8 @@ import java.time.LocalTime;
 public class TrainDeparture {
 
   private int trainNumber;
-
   private String line;
   private String destination;
-
   private int trackNumber;
   private LocalTime departureTime;
   private LocalTime delay;
@@ -29,7 +27,7 @@ public class TrainDeparture {
    * @param trainNumber   The train number is represented by a String
    * @param line          The line is represented by a String
    * @param destination   The destination is represented by a String
-   * @param trackNumber       The tracks are represented by a String
+   * @param trackNumber   The tracks are represented by a String
    * @param departureTime The departure time is represented by LocalTime
    * @param delay         The delay time is represented by LocalTime
    */
@@ -174,7 +172,12 @@ public class TrainDeparture {
    */
 
   public void setDelay(LocalTime delay) {
-    this.delay = delay;
+    if (delay != null) {
+      this.delay = delay;
+      isValid = true;
+    } else {
+      isValid = false;
+    }
   }
 
 

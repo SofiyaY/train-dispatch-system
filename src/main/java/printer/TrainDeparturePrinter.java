@@ -21,7 +21,7 @@ public class TrainDeparturePrinter {
     System.out.println("Train Number: " + departure.getTrainNumber());
     System.out.println("Line: " + departure.getLine());
     System.out.println("Destination: " + departure.getDestination());
-    System.out.println("Track Number: " + departure.getTrackNumber());
+    System.out.println("Track: " + departure.getTrackNumber());
     System.out.println("Departure Time: " + departure.getDepartureTime());
     System.out.println("Delay: " + departure.getDelay());
     System.out.println();
@@ -162,6 +162,13 @@ public class TrainDeparturePrinter {
    */
   public void printInvalidInput() {
     System.out.println("Invalid input. Please enter a number.");
+  }
+
+  /**
+   * Prints a message indicating that the train departure with the same train number already exists.
+   */
+  public void printSameTrainNumberExists() {
+    System.out.println("Train Departure with the same train number already exists.");
   }
 
 }

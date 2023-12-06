@@ -4,8 +4,8 @@
  * for adding, searching, and manipulating train departure information.
  */
 package trainschedule;
-
 import java.util.Comparator;
+import printer.TrainDeparturePrinter;
 import traindeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -14,10 +14,11 @@ import java.util.List;
 import java.util.HashMap;
 
 /**
- * TrainSchedule class manages train departures including addition, search, and removal based on different criteria.
+ * TrainSchedule class manages train departures including add, search, and remove train departures based on different criteria.
  */
 public class TrainSchedule {
   private HashMap<Integer, TrainDeparture> trainDeparturesMap;
+  private TrainDeparturePrinter departurePrinter;
 
   /**
    * Constructor for TrainSchedule.
@@ -25,6 +26,7 @@ public class TrainSchedule {
    */
   public TrainSchedule() {
     trainDeparturesMap = new HashMap<>();
+    departurePrinter = new TrainDeparturePrinter();
   }
 
   /**
@@ -36,7 +38,7 @@ public class TrainSchedule {
     if (!trainDeparturesMap.containsKey(departure.getTrainNumber())) {
       trainDeparturesMap.put(departure.getTrainNumber(), departure);
     } else {
-      System.out.println("Train Departure with the same train number already exists.");
+      departurePrinter.printSameTrainNumberExists();
     }
   }
 

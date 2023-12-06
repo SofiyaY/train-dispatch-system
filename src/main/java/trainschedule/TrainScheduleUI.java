@@ -10,7 +10,7 @@ import java.util.List;
   /**
    * TrainScheduleUI class manages the user interface for the train schedule.
    * This class interacts with TrainSchedule by displaying a menu and reading user input.
-   * This class manages the program flow for the train schedule.*
+   * This class manages the program flow for the train schedule.
    * @author Sofiya Yasim Ibrahim Ali
    * @version 1.0 24. November 2023
    */
