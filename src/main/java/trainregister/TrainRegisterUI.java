@@ -136,7 +136,12 @@ import java.util.List;
         LocalTime delay = LocalTime.parse(inputHandler.readLocalTimeInput());
 
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
-        register.addTrainDeparture(newDeparture);
+        boolean addedSuccessfully = register.addTrainDeparture(newDeparture);
+        if (addedSuccessfully) {
+          departurePrinter.printTrainDepartureAddedSuccessfully(trainNumber);
+        } else {
+          departurePrinter.printSameTrainNumberExists();
+        }
       }
 
     /**
@@ -237,6 +242,7 @@ import java.util.List;
       int trackNumber = inputHandler.readIntegerInput();
 
       register.assignTrackToDeparture(trainNumber, trackNumber);
+      departurePrinter.printTrackAssignedSuccessfully(trainNumber, trackNumber);
     }
 
     /**
@@ -252,6 +258,8 @@ import java.util.List;
       LocalTime delay = LocalTime.parse(inputHandler.readLocalTimeInput());
 
       register.addDelayToDeparture(trainNumber, delay);
+      //if delay is added successfully print message
+      departurePrinter.printDelayAddedSuccessfully(trainNumber, delay);
     }
     /**
      * Displays a welcome message for the train schedule before displaying the menu.
@@ -265,6 +273,8 @@ import java.util.List;
      */
     public void exit() {
       departurePrinter.printExitMessage();
+      //Exit the program
+      System.exit(0);
     }
   }
 

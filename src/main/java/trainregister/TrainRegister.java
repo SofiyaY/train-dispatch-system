@@ -35,12 +35,12 @@ public class TrainRegister {
    * If a train departure with the same train number already exists, it will not be added.
    * @param departure
    */
-  public void addTrainDeparture(TrainDeparture departure) {
+  public boolean addTrainDeparture(TrainDeparture departure) {
     if (!trainDeparturesMap.containsKey(departure.getTrainNumber())) {
       trainDeparturesMap.put(departure.getTrainNumber(), departure);
-    } else {
-      departurePrinter.printSameTrainNumberExists();
+      return true;
     }
+    return false;
   }
 
   /**
