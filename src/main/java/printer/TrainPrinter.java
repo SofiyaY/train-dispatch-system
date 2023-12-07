@@ -14,7 +14,7 @@ import traindeparture.TrainDeparture;
  */
 
 
-public class TrainDeparturePrinter {
+public class TrainPrinter {
 
   /** This method prints the details of a train departure.
    * It prints the train number, line, destination, track number, departure time and delay.
@@ -77,12 +77,11 @@ public class TrainDeparturePrinter {
     System.out.println("1. Add Train Departure");
     System.out.println("2. Search by Train Number");
     System.out.println("3. Search by Destination");
-    System.out.println("4. Remove Departures Before Time");
-    System.out.println("5. Display All Departures");
-    System.out.println("6. Assign Track to Departure");
-    System.out.println("7. Add Delay to Departure");
-    System.out.println("8. Update Clock");
-    System.out.println("9. Exit");
+    System.out.println("4. Display All Departures");
+    System.out.println("5. Assign Track to Departure");
+    System.out.println("6. Add Delay to Departure");
+    System.out.println("7. Update Clock");
+    System.out.println("8. Exit");
     System.out.print("Enter your choice: ");
   }
 
@@ -163,21 +162,6 @@ public class TrainDeparturePrinter {
    */
   public void printNoMatchingDepartures() {
     System.out.println("No matching train departures found.");
-  }
-
-  /**
-   * Prints the message asking the user to enter a time to remove departures before.
-   */
-  public void printEnterTimeToRemoveDepartures() {
-    System.out.println("Enter time to remove departures before (HH:mm):");
-  }
-
-  /**
-   * Prints the message indicating that departures before a specific time were removed.
-   * @param time The time threshold to remove departures before.
-   */
-  public void printDeparturesRemoved(LocalTime time) {
-    System.out.println("Departures before " + time + " removed.");
   }
 
   /**

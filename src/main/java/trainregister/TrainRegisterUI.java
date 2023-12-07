@@ -1,8 +1,8 @@
 package trainregister;
 
-import printer.TrainDeparturePrinter;
+import printer.TrainPrinter;
 import utility.InputHandler;
-import traindeparture.TrainDepartureUI;
+import traindeparture.TrainDepartureInitializer;
 import traindeparture.TrainDeparture;
 
 import java.time.LocalTime;
@@ -16,7 +16,7 @@ import java.util.List;
    * @author Sofiya Yasim Ibrahim Ali
    * @version 1.0 24. November 2023
    */
-  public class TrainManager {
+  public class TrainRegisterUI {
 
     /**
      * Fields for Trainmanager.
@@ -24,10 +24,10 @@ import java.util.List;
      * Initializes the initializer for the already existing train departures.
      * Initializes the current time.
      */
-    private TrainDepartureUI initializer;
+    private TrainDepartureInitializer initializer;
     private TrainRegister register;
     private InputHandler inputHandler;
-    private TrainDeparturePrinter departurePrinter;
+    private TrainPrinter departurePrinter;
     private LocalTime currentTime;
 
     /**
@@ -36,12 +36,12 @@ import java.util.List;
      * Initializes the initializer for the already existing train departures.
      * Initializes the current time.
      */
-    public TrainManager() {
+    public TrainRegisterUI() {
       register = new TrainRegister();
       inputHandler = new InputHandler();
-      initializer = new TrainDepartureUI();
+      initializer = new TrainDepartureInitializer();
       initializer.initializeAndAddDepartures(register);
-      departurePrinter = new TrainDeparturePrinter();
+      departurePrinter = new TrainPrinter();
       currentTime = LocalTime.now();
     }
 
@@ -66,21 +66,18 @@ import java.util.List;
             searchByDestinationFromInput();
             break;
           case 4:
-            removeDeparturesBeforeTimeFromInput();
-            break;
-          case 5:
             displayAllTrainDepartures();
             break;
+          case 5:
+            assignTrackToDepartureFromInput();
+            break;
           case 6:
-            assignTrackToDepartureFromInput(); // Nytt valg for å tildele spor
+            addDelayToDepartureFromInput();
             break;
           case 7:
-            addDelayToDepartureFromInput(); // Nytt valg for å legge til forsinkelse
+            updateClock();
             break;
           case 8:
-            updateClock(); // Nytt valg for å oppdatere klokken
-            break;
-          case 9:
             exit();
             break;
           default:
@@ -100,6 +97,7 @@ import java.util.List;
 
     /**
      * Adds a new train departure based on user input.
+     * The train departure is then added to the train schedule.
      */
       private void addTrainDepartureFromInput() {
         departurePrinter.printEnterTrainNumber();
@@ -124,6 +122,8 @@ import java.util.List;
 
           departurePrinter.printEnterTrackNumber();
           trackNumber = inputHandler.readIntegerInput();
+          // If the user chooses not to enter a track number, the track number is set to -1.
+          // If the user chooses to enter a track number, the track number is set to the user input.
         } else {
           departurePrinter.printInvalidChoiceMessage();
           return;
@@ -171,16 +171,6 @@ import java.util.List;
       }
     }
 
-    /**
-     * Removes train departures scheduled before a specific time based on user input.
-     */
-    private void removeDeparturesBeforeTimeFromInput() {
-      departurePrinter.printEnterTimeToRemoveDepartures();
-      LocalTime time = LocalTime.parse(inputHandler.readStringInput());
-
-      register.removeDeparturesBeforeTime(time);
-      departurePrinter.printDeparturesRemoved(time);
-    }
 
     /**
      * Shows the details of a train departure.
@@ -197,18 +187,31 @@ import java.util.List;
      * If no train departures exist, a message is displayed.
      * If train departures exist, the details of each train departure is displayed.
      */
+
     private void displayAllTrainDepartures() {
       List<TrainDeparture> allDepartures = register.getSortedTrainDepartures();
-      if (!allDepartures.isEmpty()) {
-        for (TrainDeparture departure : allDepartures) {
+      boolean foundDepartures = false;
+
+      for (TrainDeparture departure : allDepartures) {
+        LocalTime actualDepartureTime = departure.getDepartureTime().plusHours(departure.getDelay().getHour())
+            .plusMinutes(departure.getDelay().getMinute());
+
+        if (!actualDepartureTime.isBefore(currentTime)) {
+          // Only display departures after the current time
           displayTrainDepartureDetails(departure);
+          foundDepartures = true;
         }
-      } else {
+    }
+      if(!foundDepartures){
         departurePrinter.printNoDeparturesAvailable();
+
       }
     }
 
-
+    /**
+     * Updates the clock time based on user input.
+     * The clock time is updated to the new time if the new time is after the current time.
+     */
     public void updateClock() {
       departurePrinter.printEnterNewClockTime();
       LocalTime newTime = LocalTime.parse(inputHandler.readLocalTimeInput());
@@ -216,11 +219,16 @@ import java.util.List;
       if (newTime.isAfter(currentTime)) {
         currentTime = newTime;
         departurePrinter.printClockUpdated(newTime);
+
       } else {
         departurePrinter.printInvalidClockTime();
       }
     }
 
+    /**
+     * Assigns a track to a train departure based on user input.
+     * The track is assigned to the train departure based on the train number.
+     */
     public void assignTrackToDepartureFromInput() {
       departurePrinter.printEnterTrainNumberToAssignTrack();
       int trainNumber = inputHandler.readIntegerInput();
@@ -230,6 +238,11 @@ import java.util.List;
 
       register.assignTrackToDeparture(trainNumber, trackNumber);
     }
+
+    /**
+     * Adds a delay to a train departure based on user input.
+     * The delay is added to the departure time of the train departure.
+     */
 
     public void addDelayToDepartureFromInput() {
       departurePrinter.printEnterTrainNumberToAddDelay();

@@ -57,13 +57,17 @@ class TrainRegisterTest {
   }
 
   /**
-   * This method tests if the
+   * This method tests if the searchByTrainNumber method returns the correct train departure
    */
   @Test
   void searchByTrainNumberPositive() {
     trainRegister.addTrainDeparture(testDeparture);
     assertEquals(testDeparture, trainRegister.searchByTrainNumber(2));
   }
+
+  /**
+   * This method tests if the searchByTrainNumber method does not return the correct train departure
+   */
 
   @Test
   void searchByTrainNumberNegative() {

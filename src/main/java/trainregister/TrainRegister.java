@@ -1,13 +1,11 @@
 package trainregister;
 
 
-import printer.TrainDeparturePrinter;
+import printer.TrainPrinter;
 import traindeparture.TrainDeparture;
-
 import java.util.Comparator;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.HashMap;
 
@@ -20,7 +18,7 @@ import java.util.HashMap;
  */
 public class TrainRegister {
   private HashMap<Integer, TrainDeparture> trainDeparturesMap;
-  private TrainDeparturePrinter departurePrinter;
+  private TrainPrinter departurePrinter;
 
   /**
    * Constructor for TrainRegister.
@@ -29,7 +27,7 @@ public class TrainRegister {
    */
   public TrainRegister() {
     trainDeparturesMap = new HashMap<>();
-    departurePrinter = new TrainDeparturePrinter();
+    departurePrinter = new TrainPrinter();
   }
 
   /**
@@ -69,24 +67,9 @@ public class TrainRegister {
     return matchingDepartures;
   }
 
-  /**
-   * Removes train departures scheduled before a specific time.
-   *
-   * @param time Time threshold to remove departures before.
-   */
-  public void removeDeparturesBeforeTime(LocalTime time) {
-    Iterator<TrainDeparture> iterator = trainDeparturesMap.values().iterator();
-    while (iterator.hasNext()) {
-      TrainDeparture departure = iterator.next();
-      if (departure.getDepartureTime().isBefore(time)) {
-        iterator.remove();
-      }
-    }
-  }
-
 
   /**
-    * Retrieves the list of all train departures.
+    * This method retrieves the list of all train departures.
    * @return List of all TrainDeparture objects.
     */
   public List<TrainDeparture> getSortedTrainDepartures() {
@@ -95,8 +78,12 @@ public class TrainRegister {
     return sortedDepartures;
   }
 
-  // I TrainSchedule-klassen:
 
+  /**
+   * This method assigns the track to the TrainDeparture by using trainNumber
+   * @param trainNumber
+   * @param trackNumber
+   */
   public void assignTrackToDeparture(int trainNumber, int trackNumber) {
     TrainDeparture departure = trainDeparturesMap.get(trainNumber);
     if (departure != null) {
@@ -105,6 +92,12 @@ public class TrainRegister {
       departurePrinter.printTrainDepartureNotFound();
     }
   }
+
+  /**
+   * This method adds a delay to the TrainDeparture
+   * @param trainNumber
+   * @param delay
+   */
 
   public void addDelayToDeparture(int trainNumber, LocalTime delay) {
     TrainDeparture departure = trainDeparturesMap.get(trainNumber);

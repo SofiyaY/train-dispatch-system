@@ -33,7 +33,7 @@ public class InputHandler {
         return intScanner.nextInt();
       } else {
         System.out.println("Invalid input! Please enter an integer.");
-        intScanner.next(); // Consume invalid input
+        intScanner.next();
       }
     }
   }
@@ -50,7 +50,7 @@ public class InputHandler {
         return stringScanner.nextLine();
       } else {
         System.out.println("Invalid input! Please enter a valid string.");
-        stringScanner.next(); // Consume invalid input
+        stringScanner.next();
       }
     }
   }

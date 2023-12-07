@@ -15,13 +15,13 @@ import trainregister.TrainRegister;
  * @author Sofiya Yasim Ibrahim Ali
  * @version 1.0 24. November 2023
  */
-class TrainDepartureUITest {
+class TrainDepartureInitializerTest {
   private TrainRegister trainSchedule;
-  private TrainDepartureUI trainDepartureUI;
+  private TrainDepartureInitializer trainDepartureUI;
   @BeforeEach
   void setUp() {
     trainSchedule = new TrainRegister();
-    trainDepartureUI = new TrainDepartureUI();
+    trainDepartureUI = new TrainDepartureInitializer();
   }
 
   @AfterEach
