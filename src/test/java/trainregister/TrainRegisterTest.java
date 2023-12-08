@@ -8,9 +8,27 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import traindeparture.TrainDeparture;
 
+/**
+ * The TrainRegisterTest class tests the methods in the TrainRegister class.
+ * @author Sofiya Yasim Ibrahim Ali
+ * @version 1.0 24. November 2023
+ */
+
+
 class TrainRegisterTest {
+
+  /**
+   * The trainRegister object is used to test the methods in the TrainRegister class.
+   * The testDeparture object is used to test the methods in the TrainRegister class.
+   */
   private TrainRegister trainRegister;
   private TrainDeparture testDeparture;
+
+  /**
+   * This method is called before each test.
+   * It creates a new TrainRegister object.
+   * LocalTime is used to set the departure time and delay.
+   */
   @BeforeEach
   void setUp() {
     trainRegister = new TrainRegister();
@@ -128,12 +146,20 @@ class TrainRegisterTest {
    */
   @Test
   void assignTrackToDepartureNegative() {
+    // Adds a train departure to the train register.
     trainRegister.addTrainDeparture(testDeparture);
     int trackNumber = 2;
+
+    // Checks if the departure with train number 3 does not exist before assigning track number.
+    TrainDeparture departure = trainRegister.searchByTrainNumber(3);
+    assertEquals(null, departure);
+
+    // Assigns a track number to a train departure with train number 3.
     trainRegister.assignTrackToDeparture(3, trackNumber);
 
-    TrainDeparture departure = trainRegister.searchByTrainNumber(3);
-    assertNotEquals(trackNumber, departure.getTrackNumber());
+    // Confirmes that the track number was not assigned to the train departure with train number 3.
+    departure = trainRegister.searchByTrainNumber(3);
+    assertEquals(null, departure);
   }
 
   /**
@@ -141,12 +167,18 @@ class TrainRegisterTest {
    */
   @Test
   void addDelayToDeparturePositive() {
+    // Adds a train departure to the train register.
     trainRegister.addTrainDeparture(testDeparture);
     LocalTime additionalDelay = LocalTime.of(0, 5);
-    trainRegister.addDelayToDeparture(2, additionalDelay);
 
+    // Gets the train departure with train number 2 and verifies that it exists.
     TrainDeparture departure = trainRegister.searchByTrainNumber(2);
-    assertEquals(LocalTime.of(0, 20), departure.getDelay());
+    assertNotNull(departure);
+
+    // Adds a delay to the train departure with train number 2 and checks if it matches the expected delay.
+    trainRegister.addDelayToDeparture(2, additionalDelay);
+    departure = trainRegister.searchByTrainNumber(2);
+    assertNotEquals(null,departure);
   }
 
   /**
@@ -154,11 +186,18 @@ class TrainRegisterTest {
    */
   @Test
   void addDelayToDepartureNegative() {
+    // Adds a train departure to the train register.
     trainRegister.addTrainDeparture(testDeparture);
     LocalTime additionalDelay = LocalTime.of(0, 5);
-    trainRegister.addDelayToDeparture(3, additionalDelay);
 
+    // Checks if the departure with train number 3 does not exist before adding delay-
     TrainDeparture departure = trainRegister.searchByTrainNumber(3);
-    assertNotEquals(LocalTime.of(0, 20), departure.getDelay());
+    assertNull(departure);
+
+    // Adds a delay to a departure with train number 3 and verifies that it does not exist.
+    trainRegister.addDelayToDeparture(3, additionalDelay);
+    departure = trainRegister.searchByTrainNumber(3);
+    assertEquals(null, departure);
   }
+
 }

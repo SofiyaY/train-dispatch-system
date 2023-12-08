@@ -18,7 +18,7 @@ public class TrainDeparture {
   private int trackNumber;
   private LocalTime departureTime;
   private LocalTime delay;
-  private boolean isValid;
+  private boolean isValid = true;
   private final String station = "Stjørdal stasjon";
 
 
@@ -37,7 +37,6 @@ public class TrainDeparture {
    */
   public TrainDeparture(int trainNumber, String line, String destination, int trackNumber,
       LocalTime departureTime, LocalTime delay) {
-    this.isValid = true;
     setTrainNumber(trainNumber);
     setLine(line);
     setDestination(destination);

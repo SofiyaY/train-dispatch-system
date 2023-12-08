@@ -191,6 +191,16 @@ import java.time.LocalTime;
      trainDepartureTest.setDelay(newDelay);
      assertEquals(newDelay, trainDepartureTest.getDelay());
    }
+
+   /**
+    * This method tests if setting an invalid train number results in the departure being invalid.
+    */
+   @Test
+   void PositiveSetInvalidTrainNumber() {
+     trainDepartureTest.setTrainNumber(2); // Set an invalid train number
+     assertTrue(trainDepartureTest.isValid());
+   }
+
    /**
     * This method tests if the train number is not set correctly in the TrainDeparture class.
     * The train number is set to 2, and the test checks if the train number is not 3.
@@ -257,4 +267,15 @@ import java.time.LocalTime;
   }
 
 
-}
+   /**
+    * This method tests if setting an invalid train number results in the departure being invalid.
+    */
+   @Test
+   void NegativeSetInvalidTrainNumber() {
+     trainDepartureTest.setTrainNumber(-1); // Set an invalid train number
+     assertFalse(trainDepartureTest.isValid());
+   }
+
+
+
+ }
