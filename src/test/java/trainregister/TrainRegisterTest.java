@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalTime;
 import java.util.List;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import traindeparture.TrainDeparture;
@@ -18,10 +17,6 @@ class TrainRegisterTest {
     LocalTime departureTime = LocalTime.of(12, 0);
     LocalTime delay = LocalTime.of(0, 15);
     testDeparture = new TrainDeparture(2, "L3", "Madrid", 1, departureTime, delay);
-  }
-
-  @AfterEach
-  void tearDown() {
   }
 
   /**
@@ -57,7 +52,7 @@ class TrainRegisterTest {
   }
 
   /**
-   * This method tests if the searchByTrainNumber method returns the correct train departure
+   * This method tests if the searchByTrainNumber method returns the correct train departure.
    */
   @Test
   void searchByTrainNumberPositive() {
@@ -66,32 +61,104 @@ class TrainRegisterTest {
   }
 
   /**
-   * This method tests if the searchByTrainNumber method does not return the correct train departure
+   * This method tests if the searchByTrainNumber method does not return the correct train departure.
    */
-
   @Test
   void searchByTrainNumberNegative() {
     trainRegister.addTrainDeparture(testDeparture);
     assertNotEquals(testDeparture, trainRegister.searchByTrainNumber(3));
   }
 
+  /**
+   * This method tests if the searchByDestination method returns the correct train departure.
+   */
   @Test
-  void searchByDestination() {
+  void searchByDestinationPositive() {
+    trainRegister.addTrainDeparture(testDeparture);
+    List<TrainDeparture> departures = trainRegister.searchByDestination("Madrid");
+    assertEquals(1, departures.size());
   }
 
+  /**
+   * This method tests if the searchByDestination method does not return the correct train departure.
+   */
   @Test
-  void removeDeparturesBeforeTime() {
+  void searchByDestinationNegative() {
+    trainRegister.addTrainDeparture(testDeparture);
+    List<TrainDeparture> departures = trainRegister.searchByDestination("Barcelona");
+    assertNotEquals(1, departures.size());
   }
 
+  /**
+   * This method tests if the getSortedTrainDepartures method returns the train departures sorted correctly.
+   */
   @Test
-  void getSortedTrainDepartures() {
+  void getSortedTrainDeparturesPositive() {
+    trainRegister.addTrainDeparture(testDeparture);
+    List<TrainDeparture> departures = trainRegister.getSortedTrainDepartures();
+    assertNotNull(departures);
+    assertEquals(1,departures.size());
   }
 
+  /**
+   * This method tests if the getSortedTrainDepartures method does not return the train departures sorted correctly.
+   */
   @Test
-  void assignTrackToDeparture() {
+  void getSortedTrainDeparturesNegative() {
+    List<TrainDeparture> departures = trainRegister.getSortedTrainDepartures();
+    assertNotNull(departures);
+    assertNotEquals(1, departures.size());
   }
 
+  /**
+   * This method tests if the assignTrackToDeparture method assigns the correct track number to the train departure.
+   */
   @Test
-  void addDelayToDeparture() {
+  void assignTrackToDeparturePositive() {
+    trainRegister.addTrainDeparture(testDeparture);
+    int trackNumber = 2;
+    trainRegister.assignTrackToDeparture(2, trackNumber);
+
+    TrainDeparture departure = trainRegister.searchByTrainNumber(2);
+    assertEquals(trackNumber, departure.getTrackNumber());
+  }
+
+  /**
+   * This method tests if the assignTrackToDeparture method does not assign the correct track number to the train departure.
+   */
+  @Test
+  void assignTrackToDepartureNegative() {
+    trainRegister.addTrainDeparture(testDeparture);
+    int trackNumber = 2;
+    trainRegister.assignTrackToDeparture(3, trackNumber);
+
+    TrainDeparture departure = trainRegister.searchByTrainNumber(3);
+    assertNotEquals(trackNumber, departure.getTrackNumber());
+  }
+
+  /**
+   * This method tests if the addDelayToDeparture method adds the correct delay to the train departure.
+   */
+  @Test
+  void addDelayToDeparturePositive() {
+    trainRegister.addTrainDeparture(testDeparture);
+    LocalTime additionalDelay = LocalTime.of(0, 5);
+    trainRegister.addDelayToDeparture(2, additionalDelay);
+
+    TrainDeparture departure = trainRegister.searchByTrainNumber(2);
+    assertEquals(LocalTime.of(0, 20), departure.getDelay());
+  }
+
+  /**
+   * This method tests if the addDelayToDeparture method does not add the correct delay to the train departure.
+   */
+  @Test
+  void addDelayToDepartureNegative() {
+    trainRegister.addTrainDeparture(testDeparture);
+    LocalTime additionalDelay = LocalTime.of(0, 5);
+    trainRegister.addDelayToDeparture(3, additionalDelay);
+
+    TrainDeparture departure = trainRegister.searchByTrainNumber(3);
+    assertNotEquals(LocalTime.of(0, 20), departure.getDelay());
   }
 }

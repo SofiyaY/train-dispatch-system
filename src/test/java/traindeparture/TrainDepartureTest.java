@@ -2,7 +2,7 @@ package traindeparture;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.AfterEach;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.time.LocalTime;
@@ -31,10 +31,6 @@ import java.time.LocalTime;
     LocalTime departureTime = LocalTime.of(12, 0);
     LocalTime delay = LocalTime.of(0, 15);
     trainDepartureTest = new TrainDeparture(2, "L3", "Madrid",1, departureTime, delay);
-  }
-
-  @AfterEach
-  void tearDown() {
   }
 
    /**

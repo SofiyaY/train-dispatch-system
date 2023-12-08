@@ -37,6 +37,7 @@ public class TrainDeparture {
    */
   public TrainDeparture(int trainNumber, String line, String destination, int trackNumber,
       LocalTime departureTime, LocalTime delay) {
+    this.isValid = true;
     setTrainNumber(trainNumber);
     setLine(line);
     setDestination(destination);
@@ -45,11 +46,18 @@ public class TrainDeparture {
     setDelay(delay);
   }
 
+  /**
+   * This method checks if the different fields are valid.
+   * @return isValid as a boolean.
+   */
+  public boolean isValid() {
+    return isValid;
+  }
 
   /**
    * Get the train number.
    *
-   * @return The train number as a String.
+   * @return train number as a String.
    */
   public int getTrainNumber() {
     return trainNumber;
@@ -58,7 +66,7 @@ public class TrainDeparture {
   /**
    * Get the tracks.
    *
-   * @return The tracks as a String.
+   * @return tracks as a String.
    */
   public String getLine() {
     return line;
@@ -67,7 +75,7 @@ public class TrainDeparture {
   /**
    * Get the destination.
    *
-   * @return The destination as a String.
+   * @return destination as a String.
    */
   public String getDestination() {
     return destination;
@@ -76,7 +84,7 @@ public class TrainDeparture {
   /**
    * Get the tracks.
    *
-   * @return The tracks as a String.
+   * @return tracks as a String.
    */
   public int getTrackNumber() {
     return trackNumber;
@@ -85,7 +93,7 @@ public class TrainDeparture {
   /**
    * Get the departure time.
    *
-   * @return The departure time as a LocalTime.
+   * @return departure time as a LocalTime.
    */
   public LocalTime getDepartureTime() {
     return departureTime;
@@ -93,15 +101,15 @@ public class TrainDeparture {
 
   /**
    * Get the delay time.
-   * @return The delay time as a LocalTime.
+   * @return delay time as a LocalTime.
    */
   public LocalTime getDelay() {
     return delay;
   }
 
   /**
-   * Get the station.
-   * @return
+   * Get the permanent station.
+   * @return station as a String.
    */
   public String getStation() {
     return station;
@@ -115,7 +123,6 @@ public class TrainDeparture {
   public void setTrainNumber(int trainNumber) {
     if (trainNumber > 0) {
       this.trainNumber = trainNumber;
-      isValid = true;
     } else {
       isValid = false;
     }
@@ -128,7 +135,6 @@ public class TrainDeparture {
   public void setLine(String line) {
     if (line != null) {
       this.line = line;
-      isValid = true;
     } else {
       isValid = false;
     }
@@ -143,7 +149,6 @@ public class TrainDeparture {
   public void setDestination(String destination) {
     if (destination != null) {
       this.destination = destination;
-      isValid = true;
     } else {
       isValid = false;
     }
@@ -157,7 +162,6 @@ public class TrainDeparture {
   public void setTrackNumber(int trackNumber) {
     if (trackNumber != 0) {
       this.trackNumber = trackNumber;
-      isValid = true;
     } else {
       isValid = false;
     }
@@ -171,7 +175,6 @@ public class TrainDeparture {
   public void setDepartureTime(LocalTime departureTime) {
     if (departureTime != null) {
       this.departureTime = departureTime;
-      isValid = true;
     } else {
       isValid = false;
     }
@@ -185,7 +188,6 @@ public class TrainDeparture {
   public void setDelay(LocalTime delay) {
     if (delay != null) {
       this.delay = delay;
-      isValid = true;
     } else {
       isValid = false;
     }
