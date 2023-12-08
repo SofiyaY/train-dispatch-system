@@ -161,4 +161,6 @@ class TrainRegisterTest {
     TrainDeparture departure = trainRegister.searchByTrainNumber(3);
     assertNotEquals(LocalTime.of(0, 20), departure.getDelay());
   }
+
+
 }
