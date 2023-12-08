@@ -22,8 +22,11 @@ public class TrainPrinter {
    * @param departure The train departure to print.
    */
   public void printTrainDepartureDetails(TrainDeparture departure) {
-    System.out.println();
+    System.out.println("===============================");
     System.out.println("Train Departure Details:");
+    System.out.println("===============================");
+    // Print the station it departs from
+    System.out.println("Departs from: " + departure.getStation());
     System.out.println("Departure Time: " + departure.getDepartureTime());
     System.out.println("Line: " + departure.getLine());
     System.out.println("Train Number: " + departure.getTrainNumber());
@@ -36,6 +39,7 @@ public class TrainPrinter {
     } else {
       System.out.println("Track: Not assigned yet.");
     }
+    System.out.println("===============================");
     System.out.println();
     }
 
@@ -250,6 +254,14 @@ public class TrainPrinter {
   public void printDelayAddedSuccessfully(int trainNumber, LocalTime delay) {
     System.out.println("Delay " + delay + " added successfully to train departure with train number " + trainNumber + ".");
     System.out.println();
+  }
+
+  /**
+   * Prints a confirmation request before exiting the program.
+   *
+   */
+  public void printConfirmationExit() {
+    System.out.println("Are you sure you want to exit the program? (Y/N)");
   }
 
 }

@@ -19,6 +19,7 @@ public class TrainDeparture {
   private LocalTime departureTime;
   private LocalTime delay;
   private boolean isValid;
+  private final String station = "Stjørdal stasjon";
 
 
   // constructor
@@ -98,6 +99,13 @@ public class TrainDeparture {
     return delay;
   }
 
+  /**
+   * Get the station.
+   * @return
+   */
+  public String getStation() {
+    return station;
+  }
 
   /**
    * Set the train number.

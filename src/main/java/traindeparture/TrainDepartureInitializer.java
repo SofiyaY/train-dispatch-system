@@ -17,10 +17,10 @@ public class TrainDepartureInitializer {
    * @param trainSchedule The train schedule to add the train departures to.
    */
   public void initializeAndAddDepartures(TrainRegister trainSchedule) {
-    TrainDeparture departure1 = new TrainDeparture(3012, "L1", "Oslo", 1, LocalTime.of(9, 0), LocalTime.of(0, 5));
-    TrainDeparture departure2 = new TrainDeparture(203, "L2", "Trondheim", 2, LocalTime.of(12, 30), LocalTime.of(0, 0));
-    TrainDeparture departure3 = new TrainDeparture(104, "L3", "Bergen", 3, LocalTime.of(17, 45), LocalTime.of(0, 10));
-    TrainDeparture departure4 = new TrainDeparture(45, "L4", "Stavanger", 4, LocalTime.of(23, 10), LocalTime.of(0, 3));
+    TrainDeparture departure1 = new TrainDeparture(3012, "L1", "Levanger stasjon", 1, LocalTime.of(9, 0), LocalTime.of(0, 5));
+    TrainDeparture departure2 = new TrainDeparture(203, "L2", "Trondheim S", 2, LocalTime.of(12, 30), LocalTime.of(0, 0));
+    TrainDeparture departure3 = new TrainDeparture(104, "L3", "Malvik", 3, LocalTime.of(17, 45), LocalTime.of(0, 10));
+    TrainDeparture departure4 = new TrainDeparture(45, "L4", "Trondheim lufthavn", 4, LocalTime.of(23, 10), LocalTime.of(0, 3));
 
     addDeparture(trainSchedule, departure1);
     addDeparture(trainSchedule, departure2);

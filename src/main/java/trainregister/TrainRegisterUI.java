@@ -112,6 +112,8 @@ import java.util.List;
         departurePrinter.printAddWithoutTrack();
         departurePrinter.printAddWithTrack();
 
+        // If the user chooses not to enter a track number, the track number is set to -1.
+        // If the user chooses to enter a track number, the track number is set to the user input.
         int trackNumber = -1;
         int userChoice = inputHandler.readIntegerInput();
 
@@ -122,8 +124,7 @@ import java.util.List;
 
           departurePrinter.printEnterTrackNumber();
           trackNumber = inputHandler.readIntegerInput();
-          // If the user chooses not to enter a track number, the track number is set to -1.
-          // If the user chooses to enter a track number, the track number is set to the user input.
+
         } else {
           departurePrinter.printInvalidChoiceMessage();
           return;
@@ -135,8 +136,10 @@ import java.util.List;
         departurePrinter.printEnterDelayTime();
         LocalTime delay = LocalTime.parse(inputHandler.readLocalTimeInput());
 
+
         TrainDeparture newDeparture = new TrainDeparture(trainNumber, line, destination, trackNumber, departureTime, delay);
         boolean addedSuccessfully = register.addTrainDeparture(newDeparture);
+
         if (addedSuccessfully) {
           departurePrinter.printTrainDepartureAddedSuccessfully(trainNumber);
         } else {
@@ -272,8 +275,20 @@ import java.util.List;
      * Displays a goodbye message for the train schedule before exiting the program.
      */
     public void exit() {
-      departurePrinter.printExitMessage();
-      //Exit the program
+      departurePrinter.printConfirmationExit();
+      String userInput = inputHandler.readStringInput();
+      if (userInput.equalsIgnoreCase("Y")) {
+        departurePrinter.printExitMessage();
+        //Exit the program
+        System.exit(0);
+      } else if(userInput.equalsIgnoreCase("N")) {
+        start();
+        //Start the program again
+      } else {
+        departurePrinter.printInvalidChoiceMessage();
+        //Ask the user to enter a valid option
+      }
+
       System.exit(0);
     }
   }
