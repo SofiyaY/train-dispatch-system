@@ -10,7 +10,8 @@ import traindeparture.TrainDeparture;
  * It will handle the printing functionality for the TrainSchedule.
  *
  * @author Sofiya Yasim Ibrahim Ali
- * @version 1.0 24. November 2023
+ * @version 1.0
+ * @since 06.10.2023
  */
 
 
@@ -31,7 +32,11 @@ public class TrainPrinter {
     System.out.println("Line: " + departure.getLine());
     System.out.println("Train Number: " + departure.getTrainNumber());
     System.out.println("Destination: " + departure.getDestination());
-    System.out.println("Delay: " + departure.getDelay());
+    // Check if the delay is 0, print it only if it is not 0.
+    if (departure.getDelay() != LocalTime.of(0, 0)) {
+      System.out.println("Delay: " + departure.getDelay());
+    }
+
     // Check if the track number is greater than 0, print it only if it is greater than 0.
     // If it is lower than 0, it means that the track number has not been assigned by the user yet.
     if (departure.getTrackNumber() > 0) {
@@ -41,7 +46,7 @@ public class TrainPrinter {
     }
     System.out.println("===============================");
     System.out.println();
-    }
+  }
 
 
   /**
@@ -148,7 +153,8 @@ public class TrainPrinter {
    * Prints the message confirming that the train departure was added successfully.
    */
   public void printTrainDepartureAddedSuccessfully(int trainNumber) {
-    System.out.println("New train departure with train number " + trainNumber + " added successfully.");
+    System.out.println("New train departure with train number "
+        + trainNumber + " added successfully.");
     System.out.println();
   }
 
@@ -232,10 +238,12 @@ public class TrainPrinter {
 
   /**
    * Prints the message that confirms that the track has been assigned successfully.
-   * @param trainNumber
+   *
+   * @param trainNumber The train number of the train departure.
    */
-  public void printTrackAssignedSuccessfully(int trainNumber, int trackNumber){
-    System.out.println("Track " + trackNumber + " assigned successfully to train departure with train number " + trainNumber + ".");
+  public void printTrackAssignedSuccessfully(int trainNumber, int trackNumber) {
+    System.out.println("Track " + trackNumber
+        + " assigned successfully to train departure with train number " + trainNumber + ".");
     System.out.println();
   }
 
@@ -248,11 +256,14 @@ public class TrainPrinter {
 
   /**
    * Prints the message that confirms that the delay has been added successfully.
+   *
    * @param trainNumber The train number of the train departure.
+   *
    * @param delay The delay to add.
    */
   public void printDelayAddedSuccessfully(int trainNumber, LocalTime delay) {
-    System.out.println("Delay " + delay + " added successfully to train departure with train number " + trainNumber + ".");
+    System.out.println("Delay " + delay
+        + " added successfully to train departure with train number " + trainNumber + ".");
     System.out.println();
   }
 

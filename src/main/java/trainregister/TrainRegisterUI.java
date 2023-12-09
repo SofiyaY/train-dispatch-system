@@ -14,7 +14,8 @@ import java.util.List;
    * This class manages the program flow for the train schedule.
    *
    * @author Sofiya Yasim Ibrahim Ali
-   * @version 1.0 24. November 2023
+   * @version 1.0
+   * @since 06.10.2023
    */
   public class TrainRegisterUI {
 
@@ -195,7 +196,6 @@ import java.util.List;
      * If no train departures exist, a message is displayed.
      * If train departures exist, the details of each train departure is displayed.
      */
-
     private void displayAllTrainDepartures() {
       List<TrainDeparture> allDepartures = register.getSortedTrainDepartures();
       boolean foundDepartures = false;

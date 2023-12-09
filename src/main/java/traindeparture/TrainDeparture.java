@@ -8,10 +8,17 @@ import java.time.LocalTime;
  * The train departure is represented by a train number, tracks, destination, and departure time.
  *
  * @author Sofiya Yasim Ibrahim Ali
- * @version 1.0 24. November 2023
+ * @version 1.0
+ * @since 06.10.2023
  */
 public class TrainDeparture {
 
+  /**
+   * Fields for the TrainDeparture class include train number, tracks, destination,
+   * departure time, delay, and station.
+   * These are going to be used to create a train departure.
+   * isValid is used to check if the different fields are valid.
+   */
   private int trainNumber;
   private String line;
   private String destination;
@@ -47,6 +54,7 @@ public class TrainDeparture {
 
   /**
    * This method checks if the different fields are valid.
+   *
    * @return isValid as a boolean.
    */
   public boolean isValid() {
@@ -100,6 +108,7 @@ public class TrainDeparture {
 
   /**
    * Get the delay time.
+   *
    * @return delay time as a LocalTime.
    */
   public LocalTime getDelay() {
@@ -108,6 +117,7 @@ public class TrainDeparture {
 
   /**
    * Get the permanent station.
+   *
    * @return station as a String.
    */
   public String getStation() {
@@ -116,6 +126,7 @@ public class TrainDeparture {
 
   /**
    * Set the train number.
+   *
    * @param trainNumber The train number as a String.
    */
 
@@ -129,6 +140,7 @@ public class TrainDeparture {
 
   /**
    * Set the tracks.
+   *
    * @param line The line as a String.
    */
   public void setLine(String line) {
@@ -142,6 +154,7 @@ public class TrainDeparture {
 
   /**
    * Set the destination.
+   *
    * @param destination The destination as a String.
    */
 
@@ -181,6 +194,7 @@ public class TrainDeparture {
 
   /**
    * Set the delay time.
+   *
    * @param delay The delay time as a LocalTime.
    */
 

@@ -11,7 +11,8 @@ import traindeparture.TrainDeparture;
 /**
  * The TrainRegisterTest class tests the methods in the TrainRegister class.
  * @author Sofiya Yasim Ibrahim Ali
- * @version 1.0 24. November 2023
+ * @version 1.0
+ * @since 06.10.2023
  */
 
 

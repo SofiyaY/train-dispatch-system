@@ -7,7 +7,8 @@ import java.util.Scanner;
  * It handles reading user input using a Scanner object.
  *
  * @author Sofiya Yasim Ibrahim Ali
- * @version 1.0 24. November 2023S
+ * @version 1.0
+ * @since 06.10.2023
  */
 public class InputHandler {
   private Scanner intScanner;
