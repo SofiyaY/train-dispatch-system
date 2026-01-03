@@ -33,3 +33,19 @@ build/
 
 ### Mac OS ###
 .DS_Store
+ 
+### Additional Maven build outputs ###
+/maven-status/
+/maven-archiver/
+/surefire-reports/
+/test-classes/
+
+### Compiled classes and logs ###
+*.class
+*.log
+
+### Windows ###
+Thumbs.db
+
+# Course report (kept in portfolio assets, not in repo)
+Mappeprosjekt Rapport PDF.pdf
